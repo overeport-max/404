@@ -264,6 +264,7 @@
   .cats{ display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; margin-bottom:16px; }
   @media (max-width:480px){ .cats{ grid-template-columns:1fr; } }
   .cat{ display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px dashed #e6cfd8; padding:6px 2px; font-weight:900; }
+  .cat.wide{ grid-column:1/-1; }
   .stars-rate{ color:#f59e0b; letter-spacing:.14em; font-size:16px; }
   .stars-rate .off{ color:#e3d5e8; }
   .lucky{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
@@ -637,24 +638,23 @@
        "夜明け前の案内人","深夜の保健室の主"],
     SR:["生き延びた者たちの星","夜明け前の大天使","伝説の夜間受付","ぽわぽわ大天使"]
   };
-  var CATS = ["ねむねむ運","推し運","ここにいる運","ぽわぽわ運"];
+  var CATS = ["アッパー運","ダウナー運","サイケ運","耐性運","総合OD運"];
   var DEPTS = ["メジコン科","ブロン科","レタス科","ナロン科","リリカ科","トラマ科","ベンゾ科","ハイプ科","ウット科","マイスリー科","コンタ科","サイレ科","金パブ科","プレコ科","DXM科","カフェイン科","セロトニン科","ドーパミン科","酒科","タバコ科"];
-  var RX = {
-    "ねむねむ運":["今夜の処方：布団で横になること。眠れなくても、横になってれば合格。","寝る前にスマホを少し置いて、温かい飲み物をどうぞ。","お昼寝は短めに。でも寝ちゃったら、それはそれで体が正しい。"],
-    "推し運":["推しの供給を浴びて心を補給するのが一番の薬。","好きな曲を1曲、目を閉じて聴く時間を処方します。","推しへの愛を言葉にすると、運気も上がるらしい。"],
-    "ここにいる運":["しんどい日はスタンプ1個で生存確認。それ以上は頑張らなくてOK。","誰かに「あけおめ」を送るのが、今年最初のお薬。","無理に話さなくて大丈夫。ここにいるだけで、ちゃんと参加してる。"],
-    "ぽわぽわ運":["深呼吸を3回。肩の力を抜くのが処方箋です。","温かいものを食べて、体からぽわぽわにしよう。","今日は「まあいっか」を口癖にしてみて。"]
-  };
-  var LUCKY_ITEMS = ["温かいココア","お気に入りの毛布","絆創膏","生存確認スタンプ","みかん","推しのグッズ",
-    "ふわふわの靴下","ホットミルク","小さなぬいぐるみ","イヤホン","カイロ","甘いもの","深夜のプレイリスト","メモ帳"];
+  var RX_MEMOS = [
+    "誰かに「あけおめ」を送るといいことがあるかも",
+    "布団に潜ってみるといいかも",
+    "普段は聞かないなジャンルの音楽を聞いてみるといいかも",
+    "お水を多めに飲むといいかも",
+    "新しい薬に挑戦してみるといいかも",
+    "積極的にリプを送ってみるといいかも"
+  ];
+  var LUCKY_ITEMS = ["絆創膏","貝印","水分","オブラート","カプセル","アッパー薬","ダウナー薬","サイケ薬","輸入薬"];
   var LUCKY_COLORS = [
     ["さくらピンク","#ffb7d5"],["みずいろ","#8fd8ff"],["ミント","#8ff0cd"],["ラベンダー","#c9a7ff"],
     ["レモンイエロー","#ffe97a"],["そらいろ","#6db9ff"],["ももいろ","#ffc4a3"],["しろ","#ffffff"],
     ["よるいろ","#3b2f6e"],["あか","#ff6b6b"]
   ];
-  var LUCKY_ACTIONS = ["スタンプ1個で生存確認する","温かいものを飲む","布団に入る（眠れなくてもOK）",
-    "推しの曲を聴く","空を見上げる","誰かに「あけおめ」を送る","深呼吸してから寝る",
-    "今年の目標を1個だけ書く（書けなくてもOK）","お気に入りの曲で年を越す","スマホを置いて目を休める"];
+  var LUCKY_MEDICINES = ["メジコン","ブロン","レタス","ナロン","リリカ","トラマ","ベンゾ","ハイプ","ウット","マイスリー","コンタ","サイレ","金パブ","プレコ","新ルル"];
 
   /* ---------- state ---------- */
   var current = null;      /* draw result */
@@ -692,13 +692,12 @@
       v = Math.max(1, Math.min(5, v));
       return { name:name, v:v };
     });
-    var lowest = cats.slice().sort(function(a,b){ return a.v-b.v; })[0];
     var d = dates();
     current = {
       fortune:f.name, special:!!f.special, message:pick(f.msgs),
       title:drawTitle(!!f.special), cats:cats,
-      item:pick(LUCKY_ITEMS), color:pick(LUCKY_COLORS), action:pick(LUCKY_ACTIONS),
-      rx:pick(RX[lowest.name]), dept:pick(DEPTS),
+      item:pick(LUCKY_ITEMS), color:pick(LUCKY_COLORS), medicine:pick(LUCKY_MEDICINES),
+      rx:pick(RX_MEMOS), dept:pick(DEPTS),
       no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
       issued:d.issued, expiry:d.expiry, issuedShort:d.issuedShort, expiryShort:d.expiryShort, paperNo:ri(1,108)
     };
@@ -727,13 +726,14 @@
       '<div class="fortune-row"><div class="fortune'+(c.special?" special":"")+'">'+esc(c.fortune)+'</div>'+
       '<div class="title-badge">称号<b>「'+esc(c.title.name)+'」</b></div></div>'+
       '<p class="message">'+esc(c.message)+'</p>'+
-      '<div class="cats">'+ c.cats.map(function(cat){
-        return '<div class="cat"><span>'+cat.name+'</span><span class="stars-rate">'+starRow(cat.v)+'</span></div>';
+      '<div class="cats">'+ c.cats.map(function(cat, idx){
+        var wide = idx === c.cats.length - 1 ? " wide" : "";
+        return '<div class="cat'+wide+'"><span>'+cat.name+'</span><span class="stars-rate">'+starRow(cat.v)+'</span></div>';
       }).join("") +'</div>'+
       '<dl class="lucky">'+
         '<div><dt>ラッキーアイテム</dt><dd>'+esc(c.item)+'</dd></div>'+
         '<div><dt>ラッキーカラー</dt><dd><span class="swatch" style="background:'+c.color[1]+'"></span>'+esc(c.color[0])+'</dd></div>'+
-        '<div><dt>ラッキー行動</dt><dd>'+esc(c.action)+'</dd></div>'+
+        '<div><dt>ラッキーお薬</dt><dd>'+esc(c.medicine)+'</dd></div>'+
       '</dl>'+
       '<div class="rx"><b>処方メモ：</b>'+esc(c.rx)+'</div>'+
       '<div class="result-actions">'+
@@ -840,7 +840,7 @@
     if(!current){
       var d = dates();
       current = { fortune:"ー", special:false, message:"", title:{rarity:"N",name:"ー"},
-        cats:[], item:"", color:["",""], action:"", rx:"", dept:pick(DEPTS),
+        cats:[], item:"", color:["",""], medicine:"", rx:"", dept:pick(DEPTS),
         no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
         issued:d.issued, expiry:d.expiry, issuedShort:d.issuedShort, expiryShort:d.expiryShort, paperNo:0, skipped:true };
     }
@@ -897,7 +897,8 @@
     if(!c.skipped){
       lines.push("運勢："+c.fortune+"　称号：「"+c.title.name+"」"+(c.title.rarity!=="N" ? "（"+c.title.rarity+"）" : ""));
       lines.push(c.cats.map(function(cat){ return cat.name+" "+"★".repeat(cat.v); }).join("／"));
-      lines.push("ラッキーアイテム："+c.item+"　ラッキーカラー："+c.color[0]);
+      lines.push("ラッキーアイテム："+c.item+"　ラッキーカラー："+c.color[0]+"　ラッキーお薬："+c.medicine);
+      lines.push("処方メモ："+c.rx);
     }
     lines.push("診療科："+$("inDept").value+"　受付番号：No. "+c.no);
     lines.push("ODがやめられない診療所　発行日："+(c.issuedShort||c.issued)+"　有効期限：死ぬまで！");
