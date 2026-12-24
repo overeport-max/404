@@ -399,6 +399,26 @@
     .barcode-img{ height:24px; }
   }
   .maker-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
+  .server-link{
+    display:block; max-width:640px; margin:26px auto 0; text-align:center; text-decoration:none;
+    background:rgba(255,255,255,.07); border:2px solid var(--pink); border-radius:18px;
+    padding:18px 20px 16px; color:var(--ink);
+    box-shadow:6px 6px 0 rgba(255,46,154,.55), -4px -4px 0 rgba(0,194,255,.5);
+    transition:transform .12s;
+  }
+  .server-link:active{ transform:scale(.98); }
+  .server-link .sl-title{ display:block; font-size:19px; font-weight:900; line-height:1.5; }
+  .server-link .sl-title .p{ color:var(--pink); }
+  .server-link .sl-url{
+    display:inline-block; margin-top:8px; font-family:"DotGothic16",monospace; font-size:16px;
+    color:var(--mint); letter-spacing:.04em; word-break:break-all;
+    border-bottom:2px dashed rgba(126,240,201,.6); padding-bottom:2px;
+  }
+  @media (max-width:560px){
+    .server-link{ padding:15px 14px 13px; }
+    .server-link .sl-title{ font-size:17px; }
+    .server-link .sl-url{ font-size:14px; }
+  }
   @media (max-width:560px){
     .clinic-card{ aspect-ratio:auto; }
     .cc-head{ padding:3% 5%; gap:8px; }
@@ -570,6 +590,11 @@
         <p class="draw-note" style="text-align:center">保存できないときは、カードをスクショしてもOKだよ。</p>
       </div>
     </div>
+
+    <a class="server-link" href="https://discord.gg/PCAGZCnyC" target="_blank" rel="noopener noreferrer">
+      <span class="sl-title">ODがやめられない<span class="p">サーバー</span>はこちら</span>
+      <span class="sl-url">https://discord.gg/PCAGZCnyC</span>
+    </a>
   </section>
 
   <footer>引いた結果はこのページの中だけのもの。名前もどこにも送られないよ。<br>ODがやめられない！よいお年を</footer>
