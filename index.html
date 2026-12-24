@@ -160,7 +160,63 @@
   .rank-rate b{ display:block; color:var(--ink); font-size:17px; }
   .rank-bar{ width:64px; height:6px; border-radius:99px; background:rgba(255,255,255,.14); margin-top:4px; overflow:hidden; }
   .rank-bar i{ display:block; height:100%; border-radius:99px; background:var(--c); }
-  .rank-note{ margin:12px 2px 4px; color:var(--sub); font-size:13px; font-weight:700; line-height:1.8; }
+  /* musubi (tying place) */
+  .musubi{
+    margin-top:22px; background:rgba(255,255,255,.06); border:1.5px solid var(--line);
+    border-radius:20px; padding:20px 22px 22px; text-align:center;
+  }
+  .musubi h2{ margin:0; font-size:20px; font-weight:900; }
+  .musubi h2 .p{ color:var(--pink); }
+  .musubi-sub{ margin:4px 0 0; color:var(--sub); font-size:13.5px; font-weight:700; line-height:1.7; }
+  .rack{ position:relative; max-width:760px; margin:14px auto 4px; min-height:178px; }
+  .rack::before,.rack::after{
+    content:""; position:absolute; top:18px; bottom:0; width:14px; border-radius:8px;
+    background:linear-gradient(90deg,#6e3a1e,#9a5a30,#6e3a1e);
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .rack::before{ left:2%; } .rack::after{ right:2%; }
+  .rack-bar{
+    position:absolute; top:22px; left:0; right:0; height:15px; border-radius:99px;
+    background:linear-gradient(180deg,#b06a38,#7c421f);
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.22), 0 8px 18px rgba(0,0,0,.35);
+  }
+  .tied-list{
+    position:relative; z-index:1; display:flex; flex-wrap:wrap; justify-content:center;
+    align-items:flex-start; gap:16px 18px; padding:44px 46px 12px;
+  }
+  .rack-empty{ color:var(--sub); font-weight:700; font-size:14px; line-height:1.8; padding:14px 0 26px; }
+  .tied-slip{
+    --r:0deg; position:relative; width:46px; min-height:122px; padding:14px 6px 10px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 15px, rgba(229,72,77,.08) 15px 16px),
+      var(--paper);
+    color:#c22e3a; font-weight:900; font-size:17px; letter-spacing:.12em;
+    writing-mode:vertical-rl; text-align:center; border-radius:4px 4px 7px 7px;
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+    transform:rotate(var(--r)); transform-origin:50% -8px;
+    animation:tie-in .45s cubic-bezier(.2,1.5,.4,1), sway 4.5s ease-in-out .45s infinite alternate;
+  }
+  .tied-slip::before{
+    content:""; position:absolute; top:-17px; left:50%; width:15px; height:19px;
+    margin-left:-9px; border:3.5px solid var(--pink); border-radius:50%;
+  }
+  .tied-slip small{ color:#9a7fae; font-size:11px; letter-spacing:.08em; }
+  @keyframes tie-in{ from{ transform:rotate(var(--r)) translateY(-16px) scale(.8); opacity:0; } }
+  @keyframes sway{ from{ transform:rotate(calc(var(--r) - 1.6deg)); } to{ transform:rotate(calc(var(--r) + 1.6deg)); } }
+  .musubi-count{ color:var(--sub); font-size:13px; font-weight:900; margin:2px 0 14px; }
+  .musubi-count b{ color:var(--pink); font-family:"DotGothic16",monospace; font-size:16px; }
+  .tie-btn{
+    min-height:50px; padding:11px 28px; border-radius:999px; cursor:pointer;
+    border:2px solid var(--pink); background:rgba(255,79,154,.16); color:var(--ink);
+    font-family:inherit; font-size:16px; font-weight:900; transition:transform .12s;
+  }
+  .tie-btn:active{ transform:scale(.96); }
+  .tie-btn:disabled{ opacity:.45; cursor:not-allowed; }
+  @media (max-width:560px){
+    .musubi{ padding:16px 12px 18px; }
+    .tied-list{ padding:44px 30px 10px; gap:14px 12px; }
+    .tied-slip{ width:42px; min-height:112px; font-size:16px; }
+  }
   @media (max-width:560px){
     .rank-board{ padding:16px 14px 10px; }
     .rank-row{ grid-template-columns:30px 66px 1fr auto; gap:8px; padding:8px 6px; }
@@ -325,7 +381,7 @@
   .toast.show{ transform:translate(-50%,0); }
   footer{ text-align:center; color:var(--sub); font-size:13px; font-weight:700; margin-top:44px; line-height:1.9; }
   @media (prefers-reduced-motion:reduce){
-    .stars i,.shaking{ animation:none !important; }
+    .stars i,.shaking,.tied-slip{ animation:none !important; }
     section.on{ animation:none; }
   }
 </style>
@@ -362,7 +418,7 @@
 
       <div class="paper" id="paper">
         <div class="paper-inner" id="paperInner">
-          <div class="paper-empty">まだ引いてないよ。<br>深夜の待合室で順番を待つ気持ちで、<br>「おみくじを引く」ボタンを押してね。<br>✚ ✚ ✚</div>
+          <div class="paper-empty">ここに結果が表示されます！<br>まだ引いてないよ。<br>✚ ✚ ✚</div>
         </div>
       </div>
     </div>
@@ -377,7 +433,19 @@
       <div class="rank-row" data-fortune="半吉" style="--c:#c9a7ff"><span class="rank-no">5</span><span class="rank-name">半吉</span><span class="rank-desc">半分休んで、半分生き延びる。それでちょうどいい。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>14%</b>出やすさ<span class="rank-bar"><i style="width:58%"></i></span></span></div>
       <div class="rank-row" data-fortune="末吉" style="--c:#b8c4ff"><span class="rank-no">6</span><span class="rank-name">末吉</span><span class="rank-desc">今は充電期間。布団でゆっくり待機しよう。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>11%</b>出やすさ<span class="rank-bar"><i style="width:46%"></i></span></span></div>
       <div class="rank-row" data-fortune="凶" style="--c:#aab4d6"><span class="rank-no">7</span><span class="rank-name">凶</span><span class="rank-desc">運がお休み中。無理は処方されません。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>6%</b>出やすさ<span class="rank-bar"><i style="width:25%"></i></span></span></div>
-      <p class="rank-note">✚ 大吉を引くと、称号ガチャがR以上確定になるよ。<br>✚ 凶は「今日は休め」のサイン。引き直してもいいし、そのまま診察券にしてもいい。</p>
+    </div>
+
+    <div class="musubi" id="musubi" aria-label="おみくじ結び場">
+      <h2>おみくじ<span class="p">結び場</span></h2>
+      <p class="musubi-sub">引いたおみくじは、ここに結んで置いていけるよ。</p>
+      <div class="rack" aria-hidden="true">
+        <div class="rack-bar"></div>
+        <div class="tied-list" id="tiedList">
+          <div class="rack-empty" id="rackEmpty">まだ何も結ばれてないよ。<br>最初の一枚を結んでみてね。</div>
+        </div>
+      </div>
+      <p class="musubi-count">結ばれたおみくじ：<b id="tiedCount">0</b> 枚</p>
+      <button class="tie-btn" id="tieBtn" type="button" disabled>引いてから結べるよ</button>
     </div>
   </section>
 
@@ -454,7 +522,7 @@
     </div>
   </section>
 
-  <footer>引いた結果はこのページの中だけのもの。名前もどこにも送られないよ。<br>しんどい日は無理しないでね。よい年越しを ✚</footer>
+  <footer>引いた結果はこのページの中だけのもの。名前もどこにも送られないよ。<br>しんどい日は無理しないでね。よいお年を！ ✚</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -553,6 +621,7 @@
   var current = null;      /* draw result */
   var theme = THEMES[0];
   var drawing = false;
+  var tiedCount = 0;
 
   function weightedFortune(){
     var total = FORTUNES.reduce(function(a,f){ return a+f.w; },0);
@@ -632,15 +701,55 @@
       '<div class="result-actions">'+
         '<button class="big-btn blue" id="toMakerBtn" type="button">この結果で診察券を作る ≫</button>'+
         '<button class="sub-btn" id="redrawBtn" type="button" style="color:#6d3fc0;border-color:#d9c6f5;background:#fff">もう一回引く</button>'+
+        '<button class="sub-btn" id="tieBtnResult" type="button" style="color:#c2187a;border-color:#ffb7d5;background:#fff">結び場に結ぶ</button>'+
       '</div>';
     $("toMakerBtn").addEventListener("click", function(){ showMaker(true); });
     $("redrawBtn").addEventListener("click", startDraw);
+    $("tieBtnResult").addEventListener("click", function(){ tieCurrent(true); });
+    updateTieButtons();
     $("tabMaker").disabled = false;
     document.querySelectorAll(".rank-row").forEach(function(row){
       row.classList.toggle("hit", row.getAttribute("data-fortune") === c.fortune);
     });
     if(c.special || c.fortune==="大吉" || c.title.rarity==="SR") sparkle();
   }
+
+  /* ---------- musubi (tying place) ---------- */
+  function updateTieButtons(){
+    var canTie = !!current && !current.skipped && !current.tied && !drawing;
+    var label = !current || current.skipped ? "引いてから結べるよ"
+      : current.tied ? "結んだよ ✚"
+      : "このおみくじを結ぶ";
+    var main = $("tieBtn");
+    main.disabled = !canTie;
+    main.textContent = label;
+    var inResult = $("tieBtnResult");
+    if(inResult){
+      inResult.disabled = !canTie;
+      inResult.textContent = current && current.tied ? "結んだよ ✚" : "結び場に結ぶ";
+      inResult.style.opacity = canTie ? "" : ".5";
+    }
+  }
+  function tieCurrent(scrollToRack){
+    if(!current || current.skipped || current.tied || drawing) return;
+    current.tied = true;
+    tiedCount++;
+    var empty = $("rackEmpty");
+    if(empty) empty.remove();
+    var slip = document.createElement("div");
+    slip.className = "tied-slip";
+    slip.style.setProperty("--r", (Math.random()*14-7).toFixed(1)+"deg");
+    slip.style.animationDelay = "0s, "+(Math.random()*2).toFixed(2)+"s";
+    slip.innerHTML = esc(current.fortune)+"<small>第"+current.paperNo+"番</small>";
+    $("tiedList").appendChild(slip);
+    $("tiedCount").textContent = tiedCount;
+    updateTieButtons();
+    toast(current.fortune === "凶"
+      ? "結んだよ。悪い運はここに置いていってね ✚"
+      : "結んだよ。願いが届きますように ✚");
+    if(scrollToRack) $("musubi").scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+  $("tieBtn").addEventListener("click", function(){ tieCurrent(false); });
 
   function sparkle(){
     var paper = $("paper");
@@ -663,6 +772,7 @@
   function startDraw(){
     if(drawing) return;
     drawing = true;
+    updateTieButtons();
     var box = $("mikujiBox"), btn = $("drawBtn");
     box.classList.remove("out");
     box.classList.add("shaking");
@@ -675,6 +785,7 @@
       btn.disabled = false;
       btn.textContent = "もう一回引く";
       drawing = false;
+      updateTieButtons();
     }, 750);
   }
   $("drawBtn").addEventListener("click", startDraw);
