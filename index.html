@@ -244,22 +244,12 @@
   .paper-empty{ text-align:center; padding:44px 10px; color:#9a7fae; font-weight:900; font-size:17px; line-height:2; }
   .paper-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
   .paper-no{ font-family:"DotGothic16",monospace; color:#b0563f; font-size:15px; }
-  .rarity{
-    font-family:"DotGothic16",monospace; font-size:13px; padding:4px 12px; border-radius:99px;
-    background:#efe6ff; color:#6d3fc0; border:1.5px solid #cdb2f5;
-  }
-  .rarity.sr{ background:#fff3cf; color:#9a6a00; border-color:#f2cf6b; }
-  .rarity.ur{
-    background:linear-gradient(90deg,#ffe3f1,#e3f4ff,#e6ffe9); color:#c2187a; border-color:var(--pink);
-  }
   .fortune-row{ display:flex; align-items:center; gap:18px; margin:8px 0 2px; flex-wrap:wrap; }
   .fortune{ font-size:clamp(52px,11vw,76px); font-weight:900; line-height:1.1; color:#c22e3a; letter-spacing:.06em; }
   .fortune.special{
     background:linear-gradient(92deg,#ff4f9a,#ff9a3d,#2b7fff,#00b894);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .title-badge{ font-size:15px; font-weight:900; color:#6d3fc0; }
-  .title-badge b{ display:block; font-size:23px; color:#43304f; margin-top:2px; }
   .message{ font-size:17px; font-weight:700; line-height:1.85; margin:10px 0 16px; }
   .cats{ display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; margin-bottom:16px; }
   @media (max-width:480px){ .cats{ grid-template-columns:1fr; } }
@@ -428,7 +418,6 @@
     .cc-no b{ font-size:13px; }
     .cc-body{ padding:3% 5% 1%; }
     .cc-name{ font-size:23px; }
-    .cc-title{ font-size:13px; }
     .cc-rows{ margin-top:2.5%; font-size:11.5px; gap:4px 12px; }
     .cc-rows span{ margin-right:5px; }
     .cc-rows div{ white-space:nowrap; }
@@ -631,13 +620,6 @@
     { name:"末吉", w:11, base:2.5, msgs:["明日の自分に期待しよう。焦らずゆっくり回復傾向。日曜日にはODしないようにするのが吉。"]},
     { name:"凶", w:6, base:2, msgs:["自己判断は禁物。搬送されない程度にODしよう。夜に書いたツイートは消せ！"]}
   ];
-  var TITLES = {
-    N:["夜間受付の常連","待合室の住人","深夜3時の目撃者","眠れない夜の同盟員","生存確認済み",
-       "ぽわぽわ通院中","布団の住人","夜更かし見習い","スタンプだけの参加者","既読の向こう側の人"],
-    R:["深夜待合室の守り人","108回目の生存確認","夜間診療所の主","布団大名",
-       "夜明け前の案内人","深夜の保健室の主"],
-    SR:["生き延びた者たちの星","夜明け前の大天使","伝説の夜間受付","ぽわぽわ大天使"]
-  };
   var CATS = ["アッパー運","ダウナー運","サイケ運","耐性運","総合OD運"];
   var DEPTS = ["メジコン科","ブロン科","レタス科","ナロン科","リリカ科","トラマ科","ベンゾ科","ハイプ科","ウット科","マイスリー科","コンタ科","サイレ科","金パブ科","プレコ科","DXM科","カフェイン科","セロトニン科","ドーパミン科","酒科","タバコ科"];
   var RX_MEMOS = [
@@ -667,11 +649,6 @@
     for(var k=0;k<FORTUNES.length;k++){ r -= FORTUNES[k].w; if(r<=0) return FORTUNES[k]; }
     return FORTUNES[FORTUNES.length-1];
   }
-  function drawTitle(special){
-    var r = Math.random();
-    var rarity = special ? (r<.5 ? "SR" : "R") : (r<.08 ? "SR" : r<.30 ? "R" : "N");
-    return { rarity:rarity, name:pick(TITLES[rarity]) };
-  }
   function fmtDate(d){
     return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
   }
@@ -695,7 +672,7 @@
     var d = dates();
     current = {
       fortune:f.name, special:!!f.special, message:pick(f.msgs),
-      title:drawTitle(!!f.special), cats:cats,
+      cats:cats,
       item:pick(LUCKY_ITEMS), color:pick(LUCKY_COLORS), medicine:pick(LUCKY_MEDICINES),
       rx:pick(RX_MEMOS), dept:pick(DEPTS),
       no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
@@ -718,13 +695,9 @@
 
   function renderPaper(){
     var c = current;
-    var rarityLabel = c.title.rarity==="SR" ? "★ SUPER RARE ★" : c.title.rarity==="R" ? "★ RARE ★" : "称号ガチャ";
-    var rarityClass = c.title.rarity==="SR" ? "ur" : c.title.rarity==="R" ? "sr" : "";
     $("paperInner").innerHTML =
-      '<div class="paper-head"><span class="paper-no">第'+c.paperNo+'番</span>'+
-      '<span class="rarity '+rarityClass+'">'+rarityLabel+'</span></div>'+
-      '<div class="fortune-row"><div class="fortune'+(c.special?" special":"")+'">'+esc(c.fortune)+'</div>'+
-      '<div class="title-badge">称号<b>「'+esc(c.title.name)+'」</b></div></div>'+
+      '<div class="paper-head"><span class="paper-no">第'+c.paperNo+'番</span></div>'+
+      '<div class="fortune-row"><div class="fortune'+(c.special?" special":"")+'">'+esc(c.fortune)+'</div></div>'+
       '<p class="message">'+esc(c.message)+'</p>'+
       '<div class="cats">'+ c.cats.map(function(cat, idx){
         var wide = idx === c.cats.length - 1 ? " wide" : "";
@@ -749,7 +722,7 @@
     document.querySelectorAll(".rank-row").forEach(function(row){
       row.classList.toggle("hit", row.getAttribute("data-fortune") === c.fortune);
     });
-    if(c.special || c.fortune==="大吉" || c.title.rarity==="SR") sparkle();
+    if(c.special || c.fortune==="大吉") sparkle();
   }
 
   /* ---------- musubi (tying place) ---------- */
@@ -839,7 +812,7 @@
   function showMaker(fromDraw){
     if(!current){
       var d = dates();
-      current = { fortune:"ー", special:false, message:"", title:{rarity:"N",name:"ー"},
+      current = { fortune:"ー", special:false, message:"",
         cats:[], item:"", color:["",""], medicine:"", rx:"", dept:pick(DEPTS),
         no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
         issued:d.issued, expiry:d.expiry, issuedShort:d.issuedShort, expiryShort:d.expiryShort, paperNo:0, skipped:true };
@@ -869,7 +842,7 @@
       $("ccIssued").textContent = c.issuedShort || c.issued;
       $("fromOmikuji").innerHTML = c.skipped
         ? "おみくじなしで作成中。あとから引いても、結果はここに反映されるよ。"
-        : "おみくじ結果を反映中：<b>"+esc(c.fortune)+"</b>／称号「"+esc(c.title.name)+"」<br>診療科はランダムで選んだよ（変更OK）。";
+        : "おみくじ結果を反映中：<b>"+esc(c.fortune)+"</b><br>診療科はランダムで選んだよ（変更OK）。";
     }
   }
   $("inName").addEventListener("input", syncCard);
@@ -895,7 +868,7 @@
     var name = $("inName").value.trim() || "なまえ";
     var lines = ["【年越しおみくじ】"+name];
     if(!c.skipped){
-      lines.push("運勢："+c.fortune+"　称号：「"+c.title.name+"」"+(c.title.rarity!=="N" ? "（"+c.title.rarity+"）" : ""));
+      lines.push("運勢："+c.fortune);
       lines.push(c.cats.map(function(cat){ return cat.name+" "+"★".repeat(cat.v); }).join("／"));
       lines.push("ラッキーアイテム："+c.item+"　ラッキーカラー："+c.color[0]+"　ラッキーお薬："+c.medicine);
       lines.push("処方メモ："+c.rx);
