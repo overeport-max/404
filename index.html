@@ -300,65 +300,115 @@
   }
   input[type=text]:focus, select:focus{ border-color:var(--pink); }
   select option{ color:#222; }
-  .themes{ display:flex; gap:10px; flex-wrap:wrap; }
-  .theme-btn{
-    width:48px; height:48px; border-radius:50%; cursor:pointer; border:3px solid transparent;
-    padding:0; position:relative;
-  }
-  .theme-btn.on{ border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.35); }
-  .theme-name{ font-size:13px; font-weight:900; color:var(--sub); margin-top:8px; min-height:18px; }
   .from-omikuji{
     background:rgba(255,126,182,.14); border:1.5px dashed rgba(255,126,182,.55);
     border-radius:12px; padding:11px 13px; font-size:14px; font-weight:700; line-height:1.7; margin-bottom:16px;
   }
 
-  /* clinic card */
+  /* clinic card — denpa */
   .clinic-card{
-    --accent:#ff4f9a; --accent-soft:#ffe3f1;
-    background:#fffdf8; color:#3c2b4d; border-radius:22px; overflow:hidden;
-    box-shadow:0 24px 48px rgba(0,0,0,.5); aspect-ratio:1.586; display:flex; flex-direction:column;
-    max-width:640px; width:100%; margin:0 auto;
+    --d-blue:#1a3cff; --d-pink:#ff2e9a; --d-purple:#8b2eff; --d-cyan:#00c2ff; --d-ink:#12124a;
+    background:
+      radial-gradient(circle, rgba(26,60,255,.14) 1.5px, transparent 1.6px) 0 0/18px 18px,
+      linear-gradient(160deg,#ffffff 0%,#eef2ff 55%,#ffe9f6 100%);
+    color:var(--d-ink); border:3px solid var(--d-ink); border-radius:14px; overflow:hidden;
+    box-shadow:8px 8px 0 var(--d-pink), -5px -5px 0 var(--d-cyan), 0 26px 48px rgba(0,0,0,.5);
+    aspect-ratio:1.586; display:flex; flex-direction:column;
+    max-width:640px; width:100%; margin:0 auto; position:relative;
   }
-  .cc-head{
-    background:linear-gradient(95deg,var(--accent),var(--accent) 70%,rgba(255,255,255,.25));
-    color:#fff; padding:4.5% 6%; display:flex; align-items:center; gap:12px;
+  .clinic-card::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+    background:repeating-linear-gradient(0deg, rgba(18,18,74,.05) 0 1px, transparent 1px 4px);
   }
+  .cc-titlebar{
+    background:linear-gradient(90deg,#000fb8,#1a3cff 45%,#8b2eff 80%,#ff2e9a);
+    color:#fff; display:flex; align-items:center; gap:10px;
+    padding:8px 10px 8px 14px; font-family:"DotGothic16",monospace;
+    font-size:clamp(12px,2.6vw,16px); letter-spacing:.08em; flex:none;
+  }
+  .cc-titlebar .cc-file{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cc-win-btns{ margin-left:auto; display:flex; gap:5px; flex:none; }
+  .cc-win-btns span{
+    width:26px; height:22px; display:grid; place-items:center;
+    background:#c7cbd8; color:#12124a; font-size:13px; line-height:1;
+    border:2px solid; border-color:#fff #3a3a55 #3a3a55 #fff;
+  }
+  .cc-checker{
+    height:12px; flex:none;
+    background:conic-gradient(#fff 25%, var(--d-pink) 0 50%, #fff 0 75%, var(--d-pink) 0);
+    background-size:24px 24px;
+    border-bottom:3px solid var(--d-ink);
+  }
+  .cc-checker.bottom{ border-bottom:none; border-top:3px solid var(--d-ink); }
+  .cc-head{ padding:3.2% 5% 0; display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
   .cc-cross{
-    background:#fff; color:var(--accent); font-weight:900; border-radius:22%;
-    width:11%; aspect-ratio:1; display:grid; place-items:center; font-size:clamp(18px,4.4vw,30px); flex:none;
+    background:var(--d-pink); color:#fff; font-weight:900; border:3px solid var(--d-ink);
+    box-shadow:4px 4px 0 var(--d-blue); width:11%; aspect-ratio:1; flex:none;
+    display:grid; place-items:center; font-size:clamp(18px,4.4vw,30px); transform:rotate(-4deg);
   }
-  .cc-clinic{ font-weight:900; font-size:clamp(17px,4.2vw,27px); line-height:1.25; word-break:break-all; }
-  .cc-clinic small{ display:block; font-size:clamp(10px,2vw,13px); font-weight:700; opacity:.9; letter-spacing:.28em; }
-  .cc-no{ margin-left:auto; text-align:right; font-family:"DotGothic16",monospace; flex:none; }
-  .cc-no small{ display:block; font-size:clamp(9px,1.8vw,12px); opacity:.9; }
-  .cc-no b{ font-size:clamp(14px,3.2vw,21px); }
-  .cc-body{ padding:4.5% 6% 3%; display:flex; gap:5%; flex:1; }
+  .cc-clinic{ font-weight:900; font-size:clamp(17px,4.2vw,28px); line-height:1.2; word-break:break-all;
+    text-shadow:2px 2px 0 rgba(0,194,255,.55); }
+  .cc-clinic small{ display:block; font-family:"DotGothic16",monospace; font-size:clamp(9px,1.9vw,12px);
+    font-weight:400; color:var(--d-purple); letter-spacing:.3em; text-shadow:none; margin-top:2px; }
+  .cc-no{ margin-left:auto; text-align:right; font-family:"DotGothic16",monospace; flex:none;
+    background:#12124a; color:#7ef0c9; padding:6px 10px; border:2px solid var(--d-pink); }
+  .cc-no small{ display:block; font-size:clamp(9px,1.8vw,11px); color:#fff; letter-spacing:.2em; }
+  .cc-no b{ font-size:clamp(13px,3vw,20px); white-space:nowrap; }
+  .cc-body{ padding:2.6% 5% 1%; display:flex; gap:4%; flex:1; position:relative; z-index:1; min-height:0; }
   .cc-main{ flex:1; min-width:0; }
-  .cc-label{ font-size:clamp(10px,2vw,13px); font-weight:900; color:var(--accent); letter-spacing:.22em; }
-  .cc-name{ font-size:clamp(24px,6vw,40px); font-weight:900; line-height:1.3; word-break:break-all; }
-  .cc-title{ font-weight:900; font-size:clamp(13px,3vw,19px); color:#6d3fc0; margin-top:1%; word-break:break-all; }
-  .cc-rows{ margin-top:4%; display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:clamp(12px,2.7vw,17px); font-weight:700; }
-  .cc-rows div{ border-bottom:1.5px dashed #ead9e4; padding-bottom:4px; }
-  .cc-rows span{ color:#a07ba8; font-size:.78em; font-weight:900; margin-right:8px; }
-  .cc-memo{ margin-top:4%; font-weight:700; font-size:clamp(12px,2.7vw,16px); color:#5c4a6e; word-break:break-all; }
+  .cc-label{
+    display:inline-block; font-family:"DotGothic16",monospace;
+    font-size:clamp(10px,2vw,13px); color:#fff; background:var(--d-blue);
+    padding:2px 10px; letter-spacing:.28em; box-shadow:3px 3px 0 var(--d-pink);
+  }
+  .cc-label.pink{ background:var(--d-pink); box-shadow:3px 3px 0 var(--d-blue); }
+  .cc-name{ font-size:clamp(24px,6vw,40px); font-weight:900; line-height:1.25; word-break:break-all;
+    text-shadow:3px 0 0 rgba(255,46,154,.65), -3px 0 0 rgba(0,194,255,.65); margin:2px 0 3%; }
+  .cc-fortune-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .cc-fortune{ font-size:clamp(26px,6.4vw,44px); font-weight:900; line-height:1.1; color:var(--d-pink);
+    letter-spacing:.06em; -webkit-text-stroke:1.5px var(--d-ink);
+    text-shadow:3px 3px 0 var(--d-blue); }
+  .cc-rows{ margin-top:3.5%; display:grid; grid-template-columns:1fr 1fr; gap:7px 16px;
+    font-size:clamp(12px,2.7vw,17px); font-weight:900; }
+  .cc-rows div{ border-bottom:2px dashed rgba(139,46,255,.45); padding-bottom:4px; white-space:nowrap; }
+  .cc-rows span{ font-family:"DotGothic16",monospace; font-weight:400; color:#fff; background:var(--d-purple);
+    font-size:.72em; letter-spacing:.14em; padding:1px 7px; margin-right:8px; vertical-align:2px; }
+  .cc-rows .forever{ color:var(--d-pink); }
   .cc-stamp{
-    flex:none; width:26%; aspect-ratio:1; align-self:center; border-radius:50%;
-    border:3.5px solid var(--red); color:var(--red); display:grid; place-items:center; text-align:center;
-    transform:rotate(-9deg); font-weight:900; line-height:1.25; padding:4%;
-    font-size:clamp(15px,4vw,27px); opacity:.92; background:rgba(229,72,77,.05);
+    flex:none; width:25%; aspect-ratio:1; align-self:center; border-radius:50%;
+    border:3.5px solid #e5484d; outline:2px solid rgba(229,72,77,.55); outline-offset:-9px;
+    color:#e5484d; display:grid; place-items:center; text-align:center;
+    transform:rotate(-10deg); font-weight:900; line-height:1.3; padding:4%; white-space:nowrap;
+    font-size:clamp(13px,3.4vw,23px); background:rgba(255,255,255,.55);
   }
-  .cc-stamp small{ display:block; font-size:.45em; letter-spacing:.3em; }
-  .cc-foot{
-    padding:2.6% 6% 4%; display:flex; align-items:flex-end; gap:16px;
+  .cc-stamp small{ display:block; font-family:"DotGothic16",monospace; font-weight:400;
+    font-size:.48em; letter-spacing:.24em; }
+  .cc-foot{ padding:1.6% 5% 3%; display:flex; align-items:flex-end; gap:16px; position:relative; z-index:1; }
+  .barcode{ display:flex; align-items:stretch; gap:2px; height:clamp(24px,5.6vw,38px); }
+  .barcode i{ background:var(--d-ink); display:block; }
+  .cc-note{ font-size:clamp(9px,1.9vw,12px); color:#5a4a8a; font-weight:700; line-height:1.6;
+    margin-left:auto; text-align:right; }
+  @media (max-width:560px){
+    .clinic-card{ aspect-ratio:auto; box-shadow:6px 6px 0 var(--d-pink), -4px -4px 0 var(--d-cyan), 0 20px 40px rgba(0,0,0,.5); }
+    .cc-titlebar{ padding:6px 8px 6px 10px; }
+    .cc-win-btns span{ width:22px; height:19px; font-size:11px; }
+    .cc-head{ padding:12px 14px 0; gap:9px; }
+    .cc-clinic{ font-size:14.5px; white-space:nowrap; } .cc-cross{ width:9%; font-size:16px; border-width:2px; }
+    .cc-no{ padding:4px 6px; } .cc-no b{ font-size:11px; } .cc-no small{ letter-spacing:.1em; }
+    .cc-body{ padding:12px 14px 4px; }
+    .cc-name{ font-size:23px; }
+    .cc-fortune{ font-size:27px; }
+    .cc-rows{ font-size:11.5px; gap:6px 10px; }
+    .cc-rows span{ margin-right:5px; padding:1px 5px; }
+    .cc-stamp{ width:27%; font-size:11px; margin-right:4px; border-width:2.5px; outline-offset:-6px; padding:2%; } .cc-stamp small{ letter-spacing:.08em; }
+    .cc-foot{ padding:6px 14px 12px; }
+    .barcode{ height:22px; }
   }
-  .barcode{ display:flex; align-items:stretch; gap:2px; height:clamp(26px,6vw,42px); }
-  .barcode i{ background:#3c2b4d; display:block; }
-  .cc-note{ font-size:clamp(9px,1.9vw,12px); color:#a07ba8; font-weight:700; line-height:1.6; margin-left:auto; text-align:right; }
   .maker-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
   @media (max-width:560px){
     .clinic-card{ aspect-ratio:auto; }
     .cc-head{ padding:3% 5%; gap:8px; }
-    .cc-clinic{ font-size:16px; }
+    .cc-clinic{ font-size:14.5px; white-space:nowrap; } .cc-cross{ width:9%; font-size:16px; border-width:2px; }
     .cc-clinic small{ letter-spacing:.18em; }
     .cc-no b{ font-size:13px; }
     .cc-body{ padding:3% 5% 1%; }
@@ -437,7 +487,7 @@
 
     <div class="musubi" id="musubi" aria-label="おみくじ結び場">
       <h2>おみくじ<span class="p">結び場</span></h2>
-      <p class="musubi-sub">引いたおみくじは、ここに結んで置いていけるよ。</p>
+      <p class="musubi-sub">引いたおみくじは、ここに結んで置いていけるよ。記念に飾るもよし、厄払いに飾るもよし。</p>
       <div class="rack" aria-hidden="true">
         <div class="rack-bar"></div>
         <div class="tied-list" id="tiedList">
@@ -455,61 +505,67 @@
       <div class="form-card">
         <h2>診察券メーカー</h2>
         <div class="from-omikuji" id="fromOmikuji">おみくじの結果がここに入るよ。</div>
-        <label class="f"><span>お名前（ニックネームでOK）</span>
+        <label class="f"><span>なまえ（ニックネームでOK）</span>
           <input type="text" id="inName" maxlength="16" placeholder="なまえ" autocomplete="off">
         </label>
         <label class="f"><span>診療科</span>
           <select id="inDept">
-            <option>ぽわぽわ科</option>
-            <option>眠気科</option>
-            <option>夜更かし科</option>
-            <option>生存確認科</option>
-            <option>推し活科</option>
-            <option>まったり科</option>
-            <option>初夢科</option>
-            <option>こたつ科</option>
-            <option>星空科</option>
+            <option>メジコン科</option>
+            <option>ブロン科</option>
+            <option>レタス科</option>
+            <option>ナロン科</option>
+            <option>リリカ科</option>
+            <option>トラマ科</option>
+            <option>ベンゾ科</option>
+            <option>ハイプ科</option>
+            <option>ウット科</option>
+            <option>マイスリー科</option>
+            <option>コンタ科</option>
+            <option>サイレ科</option>
+            <option>金パブ科</option>
+            <option>プレコ科</option>
+            <option>DXM科</option>
+            <option>カフェイン科</option>
+            <option>セロトニン科</option>
+            <option>ドーパミン科</option>
+            <option>酒科</option>
+            <option>タバコ科</option>
           </select>
         </label>
-        <label class="f"><span>今年のひとこと（任意）</span>
-          <input type="text" id="inMemo" maxlength="30" placeholder="例：今年もなんとか生き延びる" autocomplete="off">
-        </label>
-        <label class="f"><span>病院の名前（変えられるよ）</span>
-          <input type="text" id="inClinic" maxlength="20" value="深夜の待合室診療所" autocomplete="off">
-        </label>
-        <div class="f" style="margin-bottom:4px">
-          <span style="display:block;font-weight:900;font-size:14px;color:var(--sub);margin-bottom:8px">カードの色</span>
-          <div class="themes" id="themes"></div>
-          <div class="theme-name" id="themeName"></div>
-        </div>
+        <button class="sub-btn" id="randomDeptBtn" type="button">診療科をランダムに決める</button>
+        <p class="draw-note">有効期限は「死ぬまで！」固定だよ。</p>
       </div>
 
       <div>
         <div class="clinic-card" id="clinicCard">
+          <div class="cc-titlebar"><span class="cc-file">✚ 診察券.exe</span><div class="cc-win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div></div>
+          <div class="cc-checker" aria-hidden="true"></div>
           <div class="cc-head">
             <div class="cc-cross">✚</div>
-            <div class="cc-clinic"><span id="ccClinic">深夜の待合室診療所</span><small>SHINSATSUKEN</small></div>
+            <div class="cc-clinic">ODがやめられない診療所<small>SHINSATSUKEN</small></div>
             <div class="cc-no"><small>受付番号</small><b id="ccNo">No. ----</b></div>
           </div>
           <div class="cc-body">
             <div class="cc-main">
-              <div class="cc-label">お名前</div>
+              <span class="cc-label">なまえ</span>
               <div class="cc-name" id="ccName">なまえ</div>
-              <div class="cc-title" id="ccTitle">称号：ー</div>
-              <div class="cc-rows">
-                <div><span>診療科</span><b id="ccDept">ぽわぽわ科</b></div>
-                <div><span>運勢</span><b id="ccFortune">ー</b></div>
-                <div><span>発行日</span><b id="ccIssued">ー</b></div>
-                <div><span>有効期限</span><b id="ccExpiry">ー</b></div>
+              <div class="cc-fortune-row">
+                <span class="cc-label pink">くじ引き結果</span>
+                <span class="cc-fortune" id="ccFortune">ー</span>
               </div>
-              <div class="cc-memo" id="ccMemo"></div>
+              <div class="cc-rows">
+                <div><span>診療科</span><b id="ccDept">メジコン科</b></div>
+                <div><span>発行日</span><b id="ccIssued">ー</b></div>
+                <div><span>有効期限</span><b class="forever">死ぬまで！</b></div>
+              </div>
             </div>
-            <div class="cc-stamp" id="ccStamp"><div><small>年越し</small><span id="ccStampText">受付済</span></div></div>
+            <div class="cc-stamp"><div><small>年越しイベント</small>今年も<br>生き延びた</div></div>
           </div>
           <div class="cc-foot">
             <div class="barcode" id="barcode" aria-hidden="true"></div>
-            <div class="cc-note">※年越しイベント用の記念カードです<br>本物の診察券ではありません</div>
+            <div class="cc-note">※年越しイベントの記念カードです。<br>本物の診察券ではありません</div>
           </div>
+          <div class="cc-checker bottom" aria-hidden="true"></div>
         </div>
 
         <div class="maker-actions">
@@ -591,7 +647,7 @@
     SR:["生き延びた者たちの星","夜明け前の大天使","伝説の夜間受付","ぽわぽわ大天使"]
   };
   var CATS = ["ねむねむ運","推し運","ここにいる運","ぽわぽわ運"];
-  var DEPT_BY_CAT = { "ねむねむ運":"夜更かし科", "推し運":"推し活科", "ここにいる運":"生存確認科", "ぽわぽわ運":"まったり科" };
+  var DEPTS = ["メジコン科","ブロン科","レタス科","ナロン科","リリカ科","トラマ科","ベンゾ科","ハイプ科","ウット科","マイスリー科","コンタ科","サイレ科","金パブ科","プレコ科","DXM科","カフェイン科","セロトニン科","ドーパミン科","酒科","タバコ科"];
   var RX = {
     "ねむねむ運":["今夜の処方：布団で横になること。眠れなくても、横になってれば合格。","寝る前にスマホを少し置いて、温かい飲み物をどうぞ。","お昼寝は短めに。でも寝ちゃったら、それはそれで体が正しい。"],
     "推し運":["推しの供給を浴びて心を補給するのが一番の薬。","好きな曲を1曲、目を閉じて聴く時間を処方します。","推しへの愛を言葉にすると、運気も上がるらしい。"],
@@ -608,18 +664,9 @@
   var LUCKY_ACTIONS = ["スタンプ1個で生存確認する","温かいものを飲む","布団に入る（眠れなくてもOK）",
     "推しの曲を聴く","空を見上げる","誰かに「あけおめ」を送る","深呼吸してから寝る",
     "今年の目標を1個だけ書く（書けなくてもOK）","お気に入りの曲で年を越す","スマホを置いて目を休める"];
-  var THEMES = [
-    { name:"さくらピンク", accent:"#ff4f9a" },
-    { name:"みずいろ", accent:"#2b9fff" },
-    { name:"ミント", accent:"#00b894" },
-    { name:"ラベンダー", accent:"#7c4dff" },
-    { name:"よるいろ", accent:"#3b2f6e" },
-    { name:"あか", accent:"#e5484d" }
-  ];
 
   /* ---------- state ---------- */
   var current = null;      /* draw result */
-  var theme = THEMES[0];
   var drawing = false;
   var tiedCount = 0;
 
@@ -660,7 +707,7 @@
       fortune:f.name, special:!!f.special, message:pick(f.msgs),
       title:drawTitle(!!f.special), cats:cats,
       item:pick(LUCKY_ITEMS), color:pick(LUCKY_COLORS), action:pick(LUCKY_ACTIONS),
-      rx:pick(RX[lowest.name]), dept:DEPT_BY_CAT[lowest.name],
+      rx:pick(RX[lowest.name]), dept:pick(DEPTS),
       no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
       issued:d.issued, expiry:d.expiry, issuedShort:d.issuedShort, expiryShort:d.expiryShort, paperNo:ri(1,108)
     };
@@ -802,11 +849,11 @@
     if(!current){
       var d = dates();
       current = { fortune:"ー", special:false, message:"", title:{rarity:"N",name:"ー"},
-        cats:[], item:"", color:["",""], action:"", rx:"", dept:"ぽわぽわ科",
+        cats:[], item:"", color:["",""], action:"", rx:"", dept:pick(DEPTS),
         no:d.year+"-"+String(ri(1,9999)).padStart(4,"0"),
         issued:d.issued, expiry:d.expiry, issuedShort:d.issuedShort, expiryShort:d.expiryShort, paperNo:0, skipped:true };
     }
-    if(fromDraw && current.dept) $("inDept").value = current.dept;
+    if((fromDraw || current.skipped) && current.dept) $("inDept").value = current.dept;
     $("secMaker").classList.add("on");
     $("secOmikuji").classList.remove("on");
     $("tabMaker").classList.add("on");
@@ -821,22 +868,6 @@
   $("backBtn").addEventListener("click", showOmikuji);
 
   /* ---------- card sync ---------- */
-  var themeBox = $("themes");
-  THEMES.forEach(function(t, idx){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "theme-btn" + (idx===0 ? " on" : "");
-    b.style.background = t.accent;
-    b.setAttribute("aria-label", "カードの色："+t.name);
-    b.addEventListener("click", function(){
-      theme = t;
-      themeBox.querySelectorAll(".theme-btn").forEach(function(x){ x.classList.remove("on"); });
-      b.classList.add("on");
-      syncCard();
-    });
-    themeBox.appendChild(b);
-  });
-
   function barcode(seedText){
     var box = $("barcode");
     box.innerHTML = "";
@@ -852,30 +883,24 @@
 
   function syncCard(){
     var c = current;
-    $("clinicCard").style.setProperty("--accent", theme.accent);
-    $("themeName").textContent = theme.name;
-    $("ccClinic").textContent = $("inClinic").value.trim() || "深夜の待合室診療所";
     $("ccName").textContent = $("inName").value.trim() || "なまえ";
     $("ccDept").textContent = $("inDept").value;
-    var memo = $("inMemo").value.trim();
-    $("ccMemo").textContent = memo ? "「"+memo+"」" : "";
     if(c){
       $("ccNo").textContent = "No. "+c.no;
-      $("ccTitle").textContent = "称号：「"+c.title.name+"」";
       $("ccFortune").textContent = c.fortune;
       $("ccIssued").textContent = c.issuedShort || c.issued;
-      $("ccExpiry").textContent = c.expiryShort || c.expiry;
-      $("ccStampText").textContent = c.skipped ? "受付済" : c.fortune;
       barcode(c.no);
       $("fromOmikuji").innerHTML = c.skipped
         ? "おみくじなしで作成中。あとから引いても、結果はここに反映されるよ。"
-        : "おみくじ結果を反映中：<b>"+esc(c.fortune)+"</b>／称号「"+esc(c.title.name)+"」<br>診療科は運勢に合わせて自動で選んだよ（変更OK）。";
+        : "おみくじ結果を反映中：<b>"+esc(c.fortune)+"</b>／称号「"+esc(c.title.name)+"」<br>診療科はランダムで選んだよ（変更OK）。";
     }
   }
-  ["inName","inMemo","inClinic"].forEach(function(id){
-    $(id).addEventListener("input", syncCard);
-  });
+  $("inName").addEventListener("input", syncCard);
   $("inDept").addEventListener("change", syncCard);
+  $("randomDeptBtn").addEventListener("click", function(){
+    $("inDept").value = pick(DEPTS);
+    syncCard();
+  });
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -891,7 +916,6 @@
   $("copyBtn").addEventListener("click", function(){
     var c = current; if(!c) return;
     var name = $("inName").value.trim() || "なまえ";
-    var memo = $("inMemo").value.trim();
     var lines = ["【年越しおみくじ】"+name];
     if(!c.skipped){
       lines.push("運勢："+c.fortune+"　称号：「"+c.title.name+"」"+(c.title.rarity!=="N" ? "（"+c.title.rarity+"）" : ""));
@@ -899,7 +923,7 @@
       lines.push("ラッキーアイテム："+c.item+"　ラッキーカラー："+c.color[0]);
     }
     lines.push("診療科："+$("inDept").value+"　受付番号：No. "+c.no);
-    if(memo) lines.push("今年のひとこと：「"+memo+"」");
+    lines.push("ODがやめられない診療所　発行日："+(c.issuedShort||c.issued)+"　有効期限：死ぬまで！");
     var text = lines.join("\n");
     function done(){ toast("コピーしたよ。チャンネルに貼ってね ✚"); }
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -939,11 +963,9 @@
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d");
-    var accent = theme.accent;
-    var clinic = $("inClinic").value.trim() || "深夜の待合室診療所";
+    var BLUE="#1a3cff", PINK="#ff2e9a", PURPLE="#8b2eff", CYAN="#00c2ff", INK="#12124a";
     var name = $("inName").value.trim() || "なまえ";
     var dept = $("inDept").value;
-    var memo = $("inMemo").value.trim();
 
     /* background outside card */
     var bg = ctx.createLinearGradient(0,0,W,H);
@@ -958,101 +980,152 @@
       ctx.beginPath(); ctx.arc(sx,sy,(seed%3)+1,0,Math.PI*2); ctx.fill();
     }
 
-    /* card */
-    var x=60,y=60,w=W-120,h=H-120;
+    /* card shadow layers (denpa offset) */
+    var x=70,y=70,w=W-140,h=H-140;
+    ctx.fillStyle = PINK; roundRect(ctx,x+12,y+12,w,h,22); ctx.fill();
+    ctx.fillStyle = CYAN; roundRect(ctx,x-8,y-8,w,h,22); ctx.fill();
+    roundRect(ctx,x,y,w,h,22); ctx.fillStyle = "#f2f5ff"; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
-    roundRect(ctx,x,y,w,h,36); ctx.fillStyle = "#fffdf8"; ctx.fill();
+    roundRect(ctx,x,y,w,h,22); ctx.clip();
+
+    /* dot grid */
+    ctx.fillStyle = "rgba(26,60,255,.16)";
+    for(var gy=y+120; gy<y+h; gy+=30)
+      for(var gx=x+18; gx<x+w; gx+=30){ ctx.beginPath(); ctx.arc(gx,gy,2.4,0,Math.PI*2); ctx.fill(); }
+
+    /* title bar */
+    var tb = ctx.createLinearGradient(x,0,x+w,0);
+    tb.addColorStop(0,"#000fb8"); tb.addColorStop(.45,BLUE); tb.addColorStop(.8,PURPLE); tb.addColorStop(1,PINK);
+    ctx.fillStyle = tb; ctx.fillRect(x,y,w,58);
+    ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillStyle="#fff";
+    ctx.font = "30px 'DotGothic16',monospace";
+    ctx.fillText("✚ 診察券.exe", x+26, y+31);
+    /* window buttons */
+    ["_","□","×"].forEach(function(mark, idx){
+      var bx2 = x+w-150+idx*46;
+      ctx.fillStyle="#c7cbd8"; ctx.fillRect(bx2,y+12,38,34);
+      ctx.lineWidth=3; ctx.strokeStyle="#fff";
+      ctx.beginPath(); ctx.moveTo(bx2,y+46); ctx.lineTo(bx2,y+12); ctx.lineTo(bx2+38,y+12); ctx.stroke();
+      ctx.strokeStyle="#3a3a55";
+      ctx.beginPath(); ctx.moveTo(bx2+38,y+12); ctx.lineTo(bx2+38,y+46); ctx.lineTo(bx2,y+46); ctx.stroke();
+      ctx.fillStyle=INK; ctx.textAlign="center"; ctx.font="24px 'DotGothic16',monospace";
+      ctx.fillText(mark, bx2+19, y+30);
+    });
+    /* checker strip */
+    function checker(cy){
+      var sq=22;
+      for(var cx=x; cx<x+w; cx+=sq){
+        ctx.fillStyle = ((cx-x)/sq)%2===0 ? "#fff" : PINK;
+        ctx.fillRect(cx,cy,sq,sq);
+        ctx.fillStyle = ((cx-x)/sq)%2===0 ? PINK : "#fff";
+        ctx.fillRect(cx,cy+sq,sq,sq);
+      }
+      ctx.fillStyle=INK; ctx.fillRect(x,cy+sq*2-3,w,3);
+    }
+    checker(y+58);
+    checker(y+h-44);
+
+    /* head: cross + clinic + No. */
+    var hy = y+150;
+    ctx.save(); ctx.translate(x+82,hy); ctx.rotate(-0.07);
+    ctx.fillStyle=BLUE; ctx.fillRect(-34,-30,76,76);
+    ctx.fillStyle=PINK; ctx.fillRect(-38,-38,76,76);
+    ctx.lineWidth=5; ctx.strokeStyle=INK; ctx.strokeRect(-38,-38,76,76);
+    ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.font="900 48px 'Zen Maru Gothic',sans-serif";
+    ctx.fillText("✚",0,4);
     ctx.restore();
-    ctx.save();
-    roundRect(ctx,x,y,w,h,36); ctx.clip();
+    ctx.textAlign="left";
+    ctx.fillStyle="rgba(0,194,255,.6)"; ctx.font="900 47px 'Zen Maru Gothic',sans-serif";
+    ctx.fillText("ODがやめられない診療所", x+143, hy-8);
+    ctx.fillStyle=INK;
+    ctx.fillText("ODがやめられない診療所", x+140, hy-11);
+    ctx.fillStyle=PURPLE; ctx.font="21px 'DotGothic16',monospace";
+    ctx.fillText("S H I N S A T S U K E N", x+142, hy+30);
+    /* No. box */
+    ctx.fillStyle=INK; ctx.fillRect(x+w-252,hy-44,208,88);
+    ctx.lineWidth=4; ctx.strokeStyle=PINK; ctx.strokeRect(x+w-252,hy-44,208,88);
+    ctx.textAlign="center"; ctx.fillStyle="#fff"; ctx.font="19px 'DotGothic16',monospace";
+    ctx.fillText("受 付 番 号", x+w-148, hy-20);
+    ctx.fillStyle="#7ef0c9"; ctx.font="34px 'DotGothic16',monospace";
+    ctx.fillText("No. "+c.no, x+w-148, hy+20);
 
-    /* header */
-    ctx.fillStyle = accent; ctx.fillRect(x,y,w,150);
-    ctx.fillStyle = "rgba(255,255,255,.18)";
-    ctx.beginPath(); ctx.arc(x+w-40,y+10,150,0,Math.PI*2); ctx.fill();
-    /* cross box */
-    roundRect(ctx,x+44,y+34,84,84,20); ctx.fillStyle="#fff"; ctx.fill();
-    ctx.fillStyle = accent; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font = "900 52px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("✚", x+86, y+78);
-    /* clinic name */
-    ctx.textAlign="left"; ctx.fillStyle="#fff";
-    fitFont(ctx,clinic,w-430,46,"900");
-    ctx.fillText(clinic, x+152, y+66);
-    ctx.font = "700 20px 'Zen Maru Gothic',sans-serif";
-    ctx.globalAlpha = .9;
-    ctx.fillText("S H I N S A T S U K E N", x+154, y+112);
-    ctx.globalAlpha = 1;
-    /* number */
-    ctx.textAlign="right";
-    ctx.font = "700 20px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("受付番号", x+w-44, y+52);
-    ctx.font = "36px 'DotGothic16',monospace";
-    ctx.fillText("No. "+c.no, x+w-44, y+98);
-
-    /* body */
-    var bx = x+52, by = y+196;
-    ctx.textAlign="left"; ctx.fillStyle = accent;
-    ctx.font = "900 21px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("お 名 前", bx, by);
-    ctx.fillStyle = "#3c2b4d";
-    fitFont(ctx,name,620,66,"900");
+    /* labels + name + fortune */
+    var bx = x+52, by = y+238;
+    function label(text, lx, ly, color, shadow){
+      ctx.font="22px 'DotGothic16',monospace";
+      var tw = ctx.measureText(text).width + 34;
+      ctx.fillStyle=shadow; ctx.fillRect(lx+5,ly-19,tw,40);
+      ctx.fillStyle=color; ctx.fillRect(lx,ly-24,tw,40);
+      ctx.fillStyle="#fff"; ctx.textAlign="left";
+      ctx.fillText(text, lx+17, ly-3);
+      return tw;
+    }
+    label("な ま え", bx, by, BLUE, PINK);
+    ctx.fillStyle="rgba(255,46,154,.65)"; fitFont(ctx,name,640,64,"900");
+    ctx.fillText(name, bx+4, by+58);
+    ctx.fillStyle="rgba(0,194,255,.65)";
+    ctx.fillText(name, bx-4, by+58);
+    ctx.fillStyle=INK;
     ctx.fillText(name, bx, by+58);
-    ctx.fillStyle = "#6d3fc0";
-    fitFont(ctx,"称号：「"+c.title.name+"」",620,32,"900");
-    ctx.fillText("称号：「"+c.title.name+"」", bx, by+118);
 
-    var rows = [["診療科",dept],["運勢",c.fortune],["発行日",c.issuedShort||c.issued],["有効期限",c.expiryShort||c.expiry]];
+    var lw = label("くじ引き結果", bx, by+118, PINK, BLUE);
+    ctx.font="900 62px 'Zen Maru Gothic',sans-serif";
+    ctx.fillStyle=BLUE; ctx.fillText(c.fortune, bx+lw+24, by+118);
+    ctx.fillStyle=PINK; ctx.fillText(c.fortune, bx+lw+20, by+114);
+    ctx.lineWidth=2; ctx.strokeStyle=INK; ctx.strokeText(c.fortune, bx+lw+20, by+114);
+
+    /* rows */
+    var rows = [["診療科",dept,false],["発行日",c.issuedShort||c.issued,false],["有効期限","死ぬまで！",true]];
     rows.forEach(function(row, idx){
       var col = idx%2, line = Math.floor(idx/2);
-      var rx = bx + col*330, ry = by+178 + line*64;
-      ctx.fillStyle = "#a07ba8";
-      ctx.font = "900 20px 'Zen Maru Gothic',sans-serif";
-      ctx.fillText(row[0], rx, ry);
-      ctx.fillStyle = "#3c2b4d";
-      fitFont(ctx,row[1],210,28,"700");
-      ctx.fillText(row[1], rx+96, ry);
-      ctx.strokeStyle = "#ead9e4"; ctx.lineWidth = 2; ctx.setLineDash([6,6]);
-      ctx.beginPath(); ctx.moveTo(rx,ry+22); ctx.lineTo(rx+300,ry+22); ctx.stroke();
+      var rx = bx + col*360, ry = by+196 + line*66;
+      ctx.font="20px 'DotGothic16',monospace";
+      var tw = ctx.measureText(row[0]).width + 22;
+      ctx.fillStyle=PURPLE; ctx.fillRect(rx,ry-20,tw,38);
+      ctx.fillStyle="#fff"; ctx.textAlign="left";
+      ctx.fillText(row[0], rx+11, ry);
+      ctx.fillStyle = row[2] ? PINK : INK;
+      fitFont(ctx,row[1],320-tw,30,"900");
+      ctx.fillText(row[1], rx+tw+14, ry);
+      ctx.strokeStyle="rgba(139,46,255,.5)"; ctx.lineWidth=3; ctx.setLineDash([7,7]);
+      ctx.beginPath(); ctx.moveTo(rx,ry+28); ctx.lineTo(rx+330,ry+28); ctx.stroke();
       ctx.setLineDash([]);
     });
-    if(memo){
-      ctx.fillStyle = "#5c4a6e";
-      fitFont(ctx,"「"+memo+"」",640,27,"700");
-      ctx.fillText("「"+memo+"」", bx, by+330);
-    }
 
     /* stamp */
     ctx.save();
-    ctx.translate(x+w-190, y+360); ctx.rotate(-0.16);
-    ctx.strokeStyle = "#e5484d"; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.arc(0,0,104,0,Math.PI*2); ctx.stroke();
-    ctx.fillStyle = "rgba(229,72,77,.06)";
+    ctx.translate(x+w-172, y+392); ctx.rotate(-0.17);
+    ctx.fillStyle="rgba(255,255,255,.55)";
     ctx.beginPath(); ctx.arc(0,0,104,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#e5484d"; ctx.textAlign="center";
-    ctx.font = "900 24px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("年 越 し", 0, -34);
-    var stampText = c.skipped ? "受付済" : c.fortune;
-    fitFont(ctx,stampText,170,58,"900");
-    ctx.fillText(stampText, 0, 26);
+    ctx.strokeStyle="#e5484d"; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.arc(0,0,104,0,Math.PI*2); ctx.stroke();
+    ctx.lineWidth=3; ctx.globalAlpha=.6;
+    ctx.beginPath(); ctx.arc(0,0,88,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=1; ctx.fillStyle="#e5484d"; ctx.textAlign="center";
+    ctx.font="20px 'DotGothic16',monospace";
+    ctx.fillText("年越しイベント", 0, -42);
+    ctx.font="900 40px 'Zen Maru Gothic',sans-serif";
+    ctx.fillText("今年も", 0, 2);
+    ctx.fillText("生き延びた", 0, 48);
     ctx.restore();
 
-    /* barcode */
+    /* barcode + note */
     var bseed = 0, i2;
     for(i2=0;i2<c.no.length;i2++) bseed = (bseed*31 + c.no.charCodeAt(i2))>>>0;
     var barX = bx;
-    ctx.fillStyle = "#3c2b4d";
+    ctx.fillStyle = INK;
     for(i2=0;i2<34;i2++){
       bseed = (bseed*1103515245+12345)>>>0;
       var bw = 2 + (bseed%7);
-      ctx.fillRect(barX, y+h-92, bw, 52);
+      ctx.fillRect(barX, y+h-118, bw, 50);
       barX += bw + 4;
     }
-    ctx.textAlign="right"; ctx.fillStyle="#a07ba8";
-    ctx.font = "700 19px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("※年越しイベント用の記念カードです", x+w-44, y+h-66);
-    ctx.fillText("本物の診察券ではありません", x+w-44, y+h-38);
+    ctx.textAlign="right"; ctx.fillStyle="#5a4a8a";
+    ctx.font = "700 20px 'Zen Maru Gothic',sans-serif";
+    ctx.fillText("※年越しイベントの記念カードです。", x+w-44, y+h-92);
+    ctx.fillText("本物の診察券ではありません", x+w-44, y+h-62);
     ctx.restore();
 
     var a = document.createElement("a");
@@ -1063,6 +1136,7 @@
     a.remove();
     toast("画像を保存したよ ✚ チャンネルに貼って自慢してね");
   });
+
 
   syncCard();
 })();
