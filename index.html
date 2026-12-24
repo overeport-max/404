@@ -304,7 +304,7 @@
       linear-gradient(160deg,#ffffff 0%,#eef2ff 55%,#ffe9f6 100%);
     color:var(--d-ink); border:3px solid var(--d-ink); border-radius:14px; overflow:hidden;
     box-shadow:8px 8px 0 var(--d-pink), -5px -5px 0 var(--d-cyan), 0 26px 48px rgba(0,0,0,.5);
-    aspect-ratio:1.586; display:flex; flex-direction:column;
+    display:flex; flex-direction:column;
     max-width:640px; width:100%; margin:0 auto; position:relative;
   }
   .clinic-card::after{
@@ -331,63 +331,68 @@
     border-bottom:3px solid var(--d-ink);
   }
   .cc-checker.bottom{ border-bottom:none; border-top:3px solid var(--d-ink); }
-  .cc-head{ padding:3.2% 5% 0; display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
+  .cc-head{ padding:24px 28px 0; display:flex; align-items:center; gap:16px; position:relative; z-index:1; }
   .cc-cross{
     background:var(--d-pink); color:#fff; font-weight:900; border:3px solid var(--d-ink);
-    box-shadow:4px 4px 0 var(--d-blue); width:11%; aspect-ratio:1; flex:none;
-    display:grid; place-items:center; font-size:clamp(18px,4.4vw,30px); transform:rotate(-4deg);
+    box-shadow:4px 4px 0 var(--d-blue); width:48px; aspect-ratio:1; flex:none;
+    display:grid; place-items:center; font-size:25px; transform:rotate(-4deg);
   }
-  .cc-clinic{ font-weight:900; font-size:clamp(17px,4.2vw,28px); line-height:1.2; word-break:break-all;
-    text-shadow:2px 2px 0 rgba(0,194,255,.55); }
+  .cc-clinic{ font-weight:900; font-size:clamp(17px,4.2vw,23px); line-height:1.3; flex:1; min-width:0;
+    overflow-wrap:anywhere; text-shadow:2px 2px 0 rgba(0,194,255,.55); }
   .cc-clinic small{ display:block; font-family:"DotGothic16",monospace; font-size:clamp(9px,1.9vw,12px);
-    font-weight:400; color:var(--d-purple); letter-spacing:.3em; text-shadow:none; margin-top:2px; }
-  .cc-no{ margin-left:auto; text-align:right; font-family:"DotGothic16",monospace; flex:none;
-    background:#12124a; color:#7ef0c9; padding:6px 10px; border:2px solid var(--d-pink); }
-  .cc-no small{ display:block; font-size:clamp(9px,1.8vw,11px); color:#fff; letter-spacing:.2em; }
-  .cc-no b{ font-size:clamp(13px,3vw,20px); white-space:nowrap; }
-  .cc-body{ padding:2.6% 5% 1%; display:flex; gap:4%; flex:1; position:relative; z-index:1; min-height:0; }
+    font-weight:400; color:var(--d-purple); letter-spacing:.3em; text-shadow:none; margin-top:4px; }
+  .cc-no{ margin-left:auto; text-align:center; font-family:"DotGothic16",monospace; flex:none;
+    background:#12124a; color:#7ef0c9; padding:9px 14px; border:2px solid var(--d-pink); }
+  .cc-no small{ display:block; font-size:clamp(9px,1.8vw,11px); color:#fff; letter-spacing:.2em; margin-bottom:3px; }
+  .cc-no b{ font-size:clamp(12px,2.6vw,16px); white-space:nowrap; letter-spacing:.02em; }
+  .cc-body{ padding:26px 28px 6px; display:flex; gap:22px; align-items:center; position:relative; z-index:1; }
   .cc-main{ flex:1; min-width:0; }
   .cc-label{
-    display:inline-block; font-family:"DotGothic16",monospace;
+    display:inline-block; font-family:"DotGothic16",monospace; line-height:1.5;
     font-size:clamp(10px,2vw,13px); color:#fff; background:var(--d-blue);
-    padding:2px 10px; letter-spacing:.28em; box-shadow:3px 3px 0 var(--d-pink);
+    padding:3px 11px; letter-spacing:.28em; box-shadow:3px 3px 0 var(--d-pink);
   }
   .cc-label.pink{ background:var(--d-pink); box-shadow:3px 3px 0 var(--d-blue); }
-  .cc-name{ font-size:clamp(24px,6vw,40px); font-weight:900; line-height:1.25; word-break:break-all;
-    text-shadow:3px 0 0 rgba(255,46,154,.65), -3px 0 0 rgba(0,194,255,.65); margin:2px 0 3%; }
-  .cc-fortune-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-  .cc-fortune{ font-size:clamp(26px,6.4vw,44px); font-weight:900; line-height:1.1; color:var(--d-pink);
+  .cc-name{ font-size:clamp(24px,6vw,38px); font-weight:900; line-height:1.4; overflow-wrap:anywhere;
+    text-shadow:3px 0 0 rgba(255,46,154,.65), -3px 0 0 rgba(0,194,255,.65); margin:10px 0 22px; }
+  .cc-fortune-row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+  .cc-fortune{ font-size:clamp(26px,6.4vw,42px); font-weight:900; line-height:1.25; color:var(--d-pink);
     letter-spacing:.06em; -webkit-text-stroke:1.5px var(--d-ink);
     text-shadow:3px 3px 0 var(--d-blue); }
-  .cc-rows{ margin-top:3.5%; display:grid; grid-template-columns:1fr 1fr; gap:7px 16px;
-    font-size:clamp(12px,2.7vw,17px); font-weight:900; }
-  .cc-rows div{ border-bottom:2px dashed rgba(139,46,255,.45); padding-bottom:4px; white-space:nowrap; }
-  .cc-rows span{ font-family:"DotGothic16",monospace; font-weight:400; color:#fff; background:var(--d-purple);
-    font-size:.72em; letter-spacing:.14em; padding:1px 7px; margin-right:8px; vertical-align:2px; }
+  .cc-rows{ display:grid; grid-template-columns:1fr 1fr; gap:14px 20px;
+    font-size:clamp(12px,2.7vw,16px); font-weight:900; line-height:1.5; }
+  .cc-rows div{ border-bottom:2px dashed rgba(139,46,255,.45); padding-bottom:8px; min-width:0; }
+  .cc-rows b{ overflow-wrap:anywhere; }
+  .cc-rows span{ display:inline-block; font-family:"DotGothic16",monospace; font-weight:400; color:#fff; background:var(--d-purple);
+    font-size:.72em; letter-spacing:.14em; padding:2px 7px; margin-right:8px; vertical-align:2px; white-space:nowrap; }
   .cc-rows .forever{ color:var(--d-pink); }
   .cc-stamp{
-    flex:none; width:26%; height:auto; align-self:center;
+    flex:none; width:24%; max-width:152px; height:auto; align-self:center;
     transform:rotate(-10deg); pointer-events:none; user-select:none;
   }
-  .cc-foot{ padding:1.6% 5% 3%; display:flex; align-items:flex-end; gap:16px; position:relative; z-index:1; }
-  .barcode-img{ display:block; height:clamp(28px,6.2vw,44px); width:auto; }
-  .cc-note{ font-size:clamp(9px,1.9vw,12px); color:#5a4a8a; font-weight:700; line-height:1.6;
+  .cc-foot{ padding:20px 28px 24px; display:flex; align-items:flex-end; gap:18px; position:relative; z-index:1; }
+  .barcode-img{ display:block; height:42px; width:auto; flex:none; }
+  .cc-note{ font-size:clamp(9px,1.9vw,12px); color:#5a4a8a; font-weight:700; line-height:1.7;
     margin-left:auto; text-align:right; }
   @media (max-width:560px){
-    .clinic-card{ aspect-ratio:auto; box-shadow:6px 6px 0 var(--d-pink), -4px -4px 0 var(--d-cyan), 0 20px 40px rgba(0,0,0,.5); }
-    .cc-titlebar{ padding:6px 8px 6px 10px; }
+    .clinic-card{ box-shadow:6px 6px 0 var(--d-pink), -4px -4px 0 var(--d-cyan), 0 20px 40px rgba(0,0,0,.5); }
+    .cc-titlebar{ padding:7px 8px 7px 12px; }
     .cc-win-btns span{ width:22px; height:19px; font-size:11px; }
-    .cc-head{ padding:12px 14px 0; gap:9px; }
-    .cc-clinic{ font-size:14.5px; white-space:nowrap; } .cc-cross{ width:9%; font-size:16px; border-width:2px; }
-    .cc-no{ padding:4px 6px; } .cc-no b{ font-size:11px; } .cc-no small{ letter-spacing:.1em; }
-    .cc-body{ padding:12px 14px 4px; }
-    .cc-name{ font-size:23px; }
-    .cc-fortune{ font-size:27px; }
-    .cc-rows{ font-size:11.5px; gap:6px 10px; }
-    .cc-rows span{ margin-right:5px; padding:1px 5px; }
-    .cc-stamp{ width:28%; margin-right:2px; }
-    .cc-foot{ padding:6px 14px 12px; }
-    .barcode-img{ height:24px; }
+    .cc-head{ padding:18px 16px 0; gap:10px; }
+    .cc-clinic{ font-size:13.5px; letter-spacing:-.02em; }
+    .cc-clinic small{ letter-spacing:.16em; }
+    .cc-cross{ width:34px; font-size:18px; border-width:2px; }
+    .cc-no{ padding:7px 7px; } .cc-no b{ font-size:11px; } .cc-no small{ letter-spacing:.1em; }
+    .cc-body{ padding:20px 16px 4px; gap:14px; }
+    .cc-name{ font-size:25px; margin:8px 0 18px; }
+    .cc-fortune-row{ gap:12px; margin-bottom:20px; }
+    .cc-fortune{ font-size:30px; }
+    .cc-rows{ grid-template-columns:1fr; font-size:14px; gap:12px; }
+    .cc-rows div{ padding-bottom:7px; }
+    .cc-rows span{ margin-right:7px; padding:2px 6px; }
+    .cc-stamp{ width:27%; }
+    .cc-foot{ padding:16px 16px 20px; gap:12px; }
+    .barcode-img{ height:30px; }
   }
   .maker-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
   /* share */
@@ -449,22 +454,6 @@
     .server-link{ padding:15px 14px 13px; }
     .server-link .sl-title{ font-size:17px; }
     .server-link .sl-url{ font-size:14px; }
-  }
-  @media (max-width:560px){
-    .clinic-card{ aspect-ratio:auto; }
-    .cc-head{ padding:3% 5%; gap:8px; }
-    .cc-clinic{ font-size:14.5px; white-space:nowrap; } .cc-cross{ width:9%; font-size:16px; border-width:2px; }
-    .cc-clinic small{ letter-spacing:.18em; }
-    .cc-no b{ font-size:13px; }
-    .cc-body{ padding:3% 5% 1%; }
-    .cc-name{ font-size:23px; }
-    .cc-rows{ margin-top:2.5%; font-size:11.5px; gap:4px 12px; }
-    .cc-rows span{ margin-right:5px; }
-    .cc-rows div{ white-space:nowrap; }
-    .cc-memo{ margin-top:2.5%; font-size:12px; }
-    .cc-stamp{ width:26%; }
-    .cc-foot{ padding:1.5% 5% 3%; }
-    .barcode-img{ height:26px; }
   }
   .toast{
     position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -885,7 +874,13 @@
   /* ---------- card sync ---------- */
   function syncCard(){
     var c = current;
-    $("ccName").textContent = $("inName").value.trim() || "なまえ";
+    var nameText = $("inName").value.trim() || "なまえ";
+    $("ccName").textContent = nameText;
+    var nameLen = Array.from(nameText).length;
+    $("ccName").style.fontSize = nameLen <= 7 ? ""
+      : nameLen <= 10 ? "min(32px,7.2vw)"
+      : nameLen <= 13 ? "min(27px,6.4vw)"
+      : "min(23px,5.8vw)";
     $("ccDept").textContent = $("inDept").value;
     if(c){
       $("ccNo").textContent = "No. "+c.no;
@@ -971,19 +966,20 @@
     ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
     ctx.closePath();
   }
-  function fitFont(ctx,text,maxW,base,weight){
+  function fitFont(ctx,text,maxW,base,weight,family){
+    var fam = family || "'Zen Maru Gothic',sans-serif";
     var size = base;
-    ctx.font = weight+" "+size+"px 'Zen Maru Gothic',sans-serif";
-    while(ctx.measureText(text).width > maxW && size > 18){
+    ctx.font = (weight ? weight+" " : "")+size+"px "+fam;
+    while(ctx.measureText(text).width > maxW && size > 16){
       size -= 2;
-      ctx.font = weight+" "+size+"px 'Zen Maru Gothic',sans-serif";
+      ctx.font = (weight ? weight+" " : "")+size+"px "+fam;
     }
     return size;
   }
 
   $("downloadBtn").addEventListener("click", function(){
     var c = current; if(!c) return;
-    var W = 1200, H = 756;
+    var W = 1200, H = 960;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d");
@@ -1005,7 +1001,7 @@
     }
 
     /* card shadow layers (denpa offset) */
-    var x=70,y=70,w=W-140,h=H-140;
+    var x=64,y=64,w=W-128,h=H-128;
     ctx.fillStyle = PINK; roundRect(ctx,x+12,y+12,w,h,22); ctx.fill();
     ctx.fillStyle = CYAN; roundRect(ctx,x-8,y-8,w,h,22); ctx.fill();
     roundRect(ctx,x,y,w,h,22); ctx.fillStyle = "#f2f5ff"; ctx.fill();
@@ -1052,31 +1048,34 @@
     checker(y+h-44);
 
     /* head: cross + clinic + No. */
-    var hy = y+150;
-    ctx.save(); ctx.translate(x+82,hy); ctx.rotate(-0.07);
+    var hy = y+182;
+    ctx.save(); ctx.translate(x+88,hy); ctx.rotate(-0.07);
     ctx.fillStyle=BLUE; ctx.fillRect(-34,-30,76,76);
     ctx.fillStyle=PINK; ctx.fillRect(-38,-38,76,76);
     ctx.lineWidth=5; ctx.strokeStyle=INK; ctx.strokeRect(-38,-38,76,76);
     ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.font="900 48px 'Zen Maru Gothic',sans-serif";
     ctx.fillText("✚",0,4);
     ctx.restore();
-    ctx.textAlign="left";
-    ctx.fillStyle="rgba(0,194,255,.6)"; ctx.font="900 47px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("ODがやめられない診療所", x+143, hy-8);
-    ctx.fillStyle=INK;
-    ctx.fillText("ODがやめられない診療所", x+140, hy-11);
-    ctx.fillStyle=PURPLE; ctx.font="21px 'DotGothic16',monospace";
-    ctx.fillText("S H I N S A T S U K E N", x+142, hy+30);
-    /* No. box */
-    ctx.fillStyle=INK; ctx.fillRect(x+w-252,hy-44,208,88);
-    ctx.lineWidth=4; ctx.strokeStyle=PINK; ctx.strokeRect(x+w-252,hy-44,208,88);
+    /* No. box (wide enough that the number always fits inside) */
+    var noW = 276, noX = x+w-48-noW;
+    ctx.fillStyle=INK; ctx.fillRect(noX,hy-50,noW,100);
+    ctx.lineWidth=4; ctx.strokeStyle=PINK; ctx.strokeRect(noX,hy-50,noW,100);
     ctx.textAlign="center"; ctx.fillStyle="#fff"; ctx.font="19px 'DotGothic16',monospace";
-    ctx.fillText("受 付 番 号", x+w-148, hy-20);
-    ctx.fillStyle="#7ef0c9"; ctx.font="34px 'DotGothic16',monospace";
-    ctx.fillText("No. "+c.no, x+w-148, hy+20);
+    ctx.fillText("受 付 番 号", noX+noW/2, hy-22);
+    ctx.fillStyle="#7ef0c9";
+    fitFont(ctx,"No. "+c.no,noW-36,34,"","'DotGothic16',monospace");
+    ctx.fillText("No. "+c.no, noX+noW/2, hy+22);
+    ctx.textAlign="left";
+    fitFont(ctx,"ODがやめられない診療所",noX-28-(x+150),47,"900");
+    ctx.fillStyle="rgba(0,194,255,.6)";
+    ctx.fillText("ODがやめられない診療所", x+153, hy-10);
+    ctx.fillStyle=INK;
+    ctx.fillText("ODがやめられない診療所", x+150, hy-13);
+    ctx.fillStyle=PURPLE; ctx.font="21px 'DotGothic16',monospace";
+    ctx.fillText("S H I N S A T S U K E N", x+152, hy+34);
 
     /* labels + name + fortune */
-    var bx = x+52, by = y+238;
+    var bx = x+52, by = y+296;
     function label(text, lx, ly, color, shadow){
       ctx.font="22px 'DotGothic16',monospace";
       var tw = ctx.measureText(text).width + 34;
@@ -1087,24 +1086,24 @@
       return tw;
     }
     label("な ま え", bx, by, BLUE, PINK);
-    ctx.fillStyle="rgba(255,46,154,.65)"; fitFont(ctx,name,640,64,"900");
-    ctx.fillText(name, bx+4, by+58);
+    ctx.fillStyle="rgba(255,46,154,.65)"; fitFont(ctx,name,620,60,"900");
+    ctx.fillText(name, bx+4, by+74);
     ctx.fillStyle="rgba(0,194,255,.65)";
-    ctx.fillText(name, bx-4, by+58);
+    ctx.fillText(name, bx-4, by+74);
     ctx.fillStyle=INK;
-    ctx.fillText(name, bx, by+58);
+    ctx.fillText(name, bx, by+74);
 
-    var lw = label("くじ引き結果", bx, by+118, PINK, BLUE);
+    var lw = label("くじ引き結果", bx, by+172, PINK, BLUE);
     ctx.font="900 62px 'Zen Maru Gothic',sans-serif";
-    ctx.fillStyle=BLUE; ctx.fillText(c.fortune, bx+lw+24, by+118);
-    ctx.fillStyle=PINK; ctx.fillText(c.fortune, bx+lw+20, by+114);
-    ctx.lineWidth=2; ctx.strokeStyle=INK; ctx.strokeText(c.fortune, bx+lw+20, by+114);
+    ctx.fillStyle=BLUE; ctx.fillText(c.fortune, bx+lw+28, by+172);
+    ctx.fillStyle=PINK; ctx.fillText(c.fortune, bx+lw+24, by+168);
+    ctx.lineWidth=2; ctx.strokeStyle=INK; ctx.strokeText(c.fortune, bx+lw+24, by+168);
 
     /* rows */
     var rows = [["診療科",dept,false],["発行日",c.issuedShort||c.issued,false],["有効期限","死ぬまで！",true]];
     rows.forEach(function(row, idx){
       var col = idx%2, line = Math.floor(idx/2);
-      var rx = bx + col*360, ry = by+196 + line*66;
+      var rx = bx + col*360, ry = by+262 + line*88;
       ctx.font="20px 'DotGothic16',monospace";
       var tw = ctx.measureText(row[0]).width + 22;
       ctx.fillStyle=PURPLE; ctx.fillRect(rx,ry-20,tw,38);
@@ -1114,15 +1113,15 @@
       fitFont(ctx,row[1],320-tw,30,"900");
       ctx.fillText(row[1], rx+tw+14, ry);
       ctx.strokeStyle="rgba(139,46,255,.5)"; ctx.lineWidth=3; ctx.setLineDash([7,7]);
-      ctx.beginPath(); ctx.moveTo(rx,ry+28); ctx.lineTo(rx+330,ry+28); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rx,ry+32); ctx.lineTo(rx+330,ry+32); ctx.stroke();
       ctx.setLineDash([]);
     });
 
     /* stamp */
     ctx.save();
-    ctx.translate(x+w-172, y+392); ctx.rotate(-0.17);
+    ctx.translate(x+w-192, y+478); ctx.rotate(-0.17);
     if(stampImg.complete && stampImg.naturalWidth){
-      ctx.drawImage(stampImg, -112, -112, 224, 224);
+      ctx.drawImage(stampImg, -124, -124, 248, 248);
     } else {
       ctx.fillStyle="rgba(255,255,255,.55)";
       ctx.beginPath(); ctx.arc(0,0,104,0,Math.PI*2); ctx.fill();
@@ -1141,8 +1140,8 @@
 
     /* barcode + note */
     if(barcodeImg.complete && barcodeImg.naturalWidth){
-      var bh = 54, bw2 = bh * barcodeImg.naturalWidth / barcodeImg.naturalHeight;
-      ctx.drawImage(barcodeImg, bx, y+h-122, bw2, bh);
+      var bh = 52, bw2 = bh * barcodeImg.naturalWidth / barcodeImg.naturalHeight;
+      ctx.drawImage(barcodeImg, bx, y+h-130, bw2, bh);
     } else {
       var bseed = 0, i2;
       for(i2=0;i2<c.no.length;i2++) bseed = (bseed*31 + c.no.charCodeAt(i2))>>>0;
@@ -1151,14 +1150,14 @@
       for(i2=0;i2<34;i2++){
         bseed = (bseed*1103515245+12345)>>>0;
         var bw = 2 + (bseed%7);
-        ctx.fillRect(barX, y+h-118, bw, 50);
+        ctx.fillRect(barX, y+h-128, bw, 48);
         barX += bw + 4;
       }
     }
     ctx.textAlign="right"; ctx.fillStyle="#5a4a8a";
     ctx.font = "700 20px 'Zen Maru Gothic',sans-serif";
-    ctx.fillText("※年越しイベントの記念カードです。", x+w-44, y+h-92);
-    ctx.fillText("本物の診察券ではありません", x+w-44, y+h-62);
+    ctx.fillText("※年越しイベントの記念カードです。", x+w-48, y+h-104);
+    ctx.fillText("本物の診察券ではありません", x+w-48, y+h-72);
     ctx.restore();
 
     var a = document.createElement("a");
