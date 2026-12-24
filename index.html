@@ -130,6 +130,47 @@
   }
   .draw-note{ color:var(--sub); font-size:13px; font-weight:700; margin-top:10px; }
 
+  /* ranking board */
+  .rank-board{
+    margin-top:30px; background:rgba(255,255,255,.06); border:1.5px solid var(--line);
+    border-radius:20px; padding:20px 22px 14px;
+  }
+  .rank-board h2{ margin:0; font-size:20px; font-weight:900; }
+  .rank-board h2 .p{ color:var(--pink); }
+  .rank-sub{ margin:4px 0 14px; color:var(--sub); font-size:13.5px; font-weight:700; line-height:1.7; }
+  .rank-row{
+    display:grid; grid-template-columns:40px 88px 1fr auto; align-items:center; gap:12px;
+    padding:9px 10px; border-radius:12px; border-bottom:1.5px dashed rgba(255,255,255,.12);
+  }
+  .rank-row:last-of-type{ border-bottom:none; }
+  .rank-no{
+    width:32px; height:32px; border-radius:50%; display:grid; place-items:center;
+    font-family:"DotGothic16",monospace; font-size:16px; color:#241457; background:var(--c);
+    font-weight:900;
+  }
+  .rank-name{ font-size:24px; font-weight:900; color:var(--c); letter-spacing:.08em; white-space:nowrap; }
+  .rank-desc{ font-weight:700; font-size:14.5px; line-height:1.6; color:var(--ink); }
+  .rank-desc .now{
+    display:none; margin-left:8px; padding:2px 10px; border-radius:99px; font-size:12px; font-weight:900;
+    background:var(--pink2); color:#fff; white-space:nowrap; vertical-align:2px;
+  }
+  .rank-row.hit{ background:rgba(255,255,255,.13); box-shadow:inset 0 0 0 2px var(--pink); }
+  .rank-row.hit .now{ display:inline-block; }
+  .rank-rate{ text-align:right; font-family:"DotGothic16",monospace; color:var(--sub); font-size:14px; white-space:nowrap; }
+  .rank-rate b{ display:block; color:var(--ink); font-size:17px; }
+  .rank-bar{ width:64px; height:6px; border-radius:99px; background:rgba(255,255,255,.14); margin-top:4px; overflow:hidden; }
+  .rank-bar i{ display:block; height:100%; border-radius:99px; background:var(--c); }
+  .rank-note{ margin:12px 2px 4px; color:var(--sub); font-size:13px; font-weight:700; line-height:1.8; }
+  @media (max-width:560px){
+    .rank-board{ padding:16px 14px 10px; }
+    .rank-row{ grid-template-columns:30px 66px 1fr auto; gap:8px; padding:8px 6px; }
+    .rank-no{ width:26px; height:26px; font-size:14px; }
+    .rank-name{ font-size:20px; }
+    .rank-desc{ font-size:13px; }
+    .rank-bar{ display:none; }
+    .rank-rate b{ font-size:15px; }
+  }
+
   /* result paper */
   .paper{
     background:
@@ -296,7 +337,7 @@
   <header>
     <div class="cross" aria-hidden="true">✚</div>
     <h1>おみくじ<span class="p">と</span><span class="b">診察券</span>メーカー</h1>
-    <p class="lead">おみくじを引いて、その結果で診察券を作ろう。<br>できたら画像を保存して、みんなに見せてね。</p>
+    <p class="lead">眠れない夜も、しんどい夜も、ここにいていい年越しおみくじ。<br>引いた結果で診察券を作って、みんなに見せてね。</p>
   </header>
 
   <nav class="steps" aria-label="手順">
@@ -315,15 +356,28 @@
         </div>
         <div style="height:26px"></div>
         <button class="big-btn" id="drawBtn" type="button">おみくじを引く</button>
-        <p class="draw-note">心の中で「今年もよろしく」って唱えてから押すと<br>ちょっといい結果が出るかも（気のせいかも）</p>
+        <p class="draw-note">心の中で「今年も生き延びた」って唱えてから押すと<br>ちょっといい結果が出るかも（気のせいかも）</p>
         <button class="text-link" id="skipBtn" type="button">おみくじなしで診察券だけ作る</button>
       </div>
 
       <div class="paper" id="paper">
         <div class="paper-inner" id="paperInner">
-          <div class="paper-empty">まだ引いてないよ。<br>「おみくじを引く」ボタンを押してね。<br>✚ ✚ ✚</div>
+          <div class="paper-empty">まだ引いてないよ。<br>深夜の待合室で順番を待つ気持ちで、<br>「おみくじを引く」ボタンを押してね。<br>✚ ✚ ✚</div>
         </div>
       </div>
+    </div>
+
+    <div class="rank-board" aria-label="運勢のいい順番">
+      <h2>運勢の<span class="p">いい順番</span></h2>
+      <p class="rank-sub">上から順にいい運勢だよ。でも下のほうでも責めない、それがここのルール。</p>
+      <div class="rank-row" data-fortune="大吉" style="--c:#ffd166"><span class="rank-no">1</span><span class="rank-name">大吉</span><span class="rank-desc">深夜でも味方がいる年。生きてるだけで大当たり。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>8%</b>出やすさ<span class="rank-bar"><i style="width:33%"></i></span></span></div>
+      <div class="rank-row" data-fortune="中吉" style="--c:#ff9ec7"><span class="rank-no">2</span><span class="rank-name">中吉</span><span class="rank-desc">眠れない夜にも、ちゃんと居場所がある。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>15%</b>出やすさ<span class="rank-bar"><i style="width:62%"></i></span></span></div>
+      <div class="rank-row" data-fortune="吉" style="--c:#8fd8ff"><span class="rank-no">3</span><span class="rank-name">吉</span><span class="rank-desc">今日もここにいる。それで十分すごい。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>24%</b>出やすさ<span class="rank-bar"><i style="width:100%"></i></span></span></div>
+      <div class="rank-row" data-fortune="小吉" style="--c:#8ff0cd"><span class="rank-no">4</span><span class="rank-name">小吉</span><span class="rank-desc">小さな生存確認が、ぽつぽつ積み重なる。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>22%</b>出やすさ<span class="rank-bar"><i style="width:92%"></i></span></span></div>
+      <div class="rank-row" data-fortune="半吉" style="--c:#c9a7ff"><span class="rank-no">5</span><span class="rank-name">半吉</span><span class="rank-desc">半分休んで、半分生き延びる。それでちょうどいい。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>14%</b>出やすさ<span class="rank-bar"><i style="width:58%"></i></span></span></div>
+      <div class="rank-row" data-fortune="末吉" style="--c:#b8c4ff"><span class="rank-no">6</span><span class="rank-name">末吉</span><span class="rank-desc">今は充電期間。布団でゆっくり待機しよう。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>11%</b>出やすさ<span class="rank-bar"><i style="width:46%"></i></span></span></div>
+      <div class="rank-row" data-fortune="凶" style="--c:#aab4d6"><span class="rank-no">7</span><span class="rank-name">凶</span><span class="rank-desc">運がお休み中。無理は処方されません。<span class="now">← いまこれ</span></span><span class="rank-rate"><b>6%</b>出やすさ<span class="rank-bar"><i style="width:25%"></i></span></span></div>
+      <p class="rank-note">✚ 大吉を引くと、称号ガチャがR以上確定になるよ。<br>✚ 凶は「今日は休め」のサイン。引き直してもいいし、そのまま診察券にしてもいい。</p>
     </div>
   </section>
 
@@ -341,6 +395,7 @@
             <option>ぽわぽわ科</option>
             <option>眠気科</option>
             <option>夜更かし科</option>
+            <option>生存確認科</option>
             <option>推し活科</option>
             <option>まったり科</option>
             <option>初夢科</option>
@@ -349,10 +404,10 @@
           </select>
         </label>
         <label class="f"><span>今年のひとこと（任意）</span>
-          <input type="text" id="inMemo" maxlength="30" placeholder="例：今年は早寝する（たぶん）" autocomplete="off">
+          <input type="text" id="inMemo" maxlength="30" placeholder="例：今年もなんとか生き延びる" autocomplete="off">
         </label>
         <label class="f"><span>病院の名前（変えられるよ）</span>
-          <input type="text" id="inClinic" maxlength="20" value="ぽわぽわ年越し診療所" autocomplete="off">
+          <input type="text" id="inClinic" maxlength="20" value="深夜の待合室診療所" autocomplete="off">
         </label>
         <div class="f" style="margin-bottom:4px">
           <span style="display:block;font-weight:900;font-size:14px;color:var(--sub);margin-bottom:8px">カードの色</span>
@@ -365,7 +420,7 @@
         <div class="clinic-card" id="clinicCard">
           <div class="cc-head">
             <div class="cc-cross">✚</div>
-            <div class="cc-clinic"><span id="ccClinic">ぽわぽわ年越し診療所</span><small>SHINSATSUKEN</small></div>
+            <div class="cc-clinic"><span id="ccClinic">深夜の待合室診療所</span><small>SHINSATSUKEN</small></div>
             <div class="cc-no"><small>受付番号</small><b id="ccNo">No. ----</b></div>
           </div>
           <div class="cc-body">
@@ -399,7 +454,7 @@
     </div>
   </section>
 
-  <footer>引いた結果はこのページの中だけのもの。名前もどこにも送られないよ。<br>よい年越しを ✚</footer>
+  <footer>引いた結果はこのページの中だけのもの。名前もどこにも送られないよ。<br>しんどい日は無理しないでね。よい年越しを ✚</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -424,68 +479,67 @@
 
   /* ---------- data ---------- */
   var FORTUNES = [
-    { name:"ぽわ吉", w:2, base:5, special:true, msgs:[
-      "伝説級のぽわぽわが降りてきた。今年はなんだかんだ全部うまくいく気がする年。",
-      "星と布団と推しが味方についた。無敵モード突入のお知らせです。",
-      "めったに出ないぽわ吉。今年のあなたは歩くパワースポット。"
+    { name:"大吉", w:8, base:5, special:true, msgs:[
+      "深夜3時でも味方がいる年。しんどい日は、ここに来ればいい。生きてるだけで大当たり。",
+      "眠れない夜も、笑える夜も、全部あなたの味方。今年は居場所に恵まれる予感。",
+      "文句なしの大吉。無理しなくても運は味方。やりたいことは声に出してみて。"
     ]},
-    { name:"大吉", w:9, base:5, msgs:[
-      "文句なしの大吉。やりたいことは声に出すと叶いやすい一年。",
-      "追い風が吹いてる。気になってたことに一歩踏み出してみて。",
-      "笑う門には福来る。今年の笑顔は伝染力が強いみたい。"
+    { name:"中吉", w:15, base:4.5, msgs:[
+      "眠れない夜にも、ちゃんと居場所がある年。深夜の待合室はいつでも開いてる。",
+      "小さなラッキーが積み重なる年。温かい飲み物と、誰かのスタンプに救われるかも。",
+      "人との縁に恵まれる予感。久しぶりの人に、スタンプ1個送ってみると◎。"
     ]},
-    { name:"中吉", w:18, base:4, msgs:[
-      "なかなか良い流れ。焦らず自分のペースで進むのが吉。",
-      "小さなラッキーが積み重なる年。拾い忘れないようにね。",
-      "人との縁に恵まれる予感。久しぶりの人に連絡してみると◎。"
+    { name:"吉", w:24, base:4, msgs:[
+      "可もなく不可もなく、ではなく「今日もここにいる」。それで十分すごいこと。",
+      "安定の吉。無理しない範囲で、好きなことを少しずつ増やしていこう。",
+      "今年のテーマはマイペース。眠れない日があっても、周りと比べなくて大丈夫。"
     ]},
     { name:"小吉", w:22, base:3.5, msgs:[
-      "ちいさく良いことがぽつぽつ起きる年。それで十分すごい。",
-      "平穏がいちばんの幸運。いつもの日常を大事に。",
-      "少しずつ上向き。昨日の自分より1ミリ進めば勝ち。"
+      "ちいさく良いことがぽつぽつ起きる年。小さな生存確認が、ちゃんと積み重なる。",
+      "平穏がいちばんの幸運。布団と温かい飲み物があれば、それで合格。",
+      "少しずつ上向き。昨日の自分より1ミリ進めば勝ち。進めない日は休んで勝ち。"
     ]},
-    { name:"吉", w:26, base:3, msgs:[
-      "安定の吉。無理しない範囲で、好きなことを増やしていこう。",
-      "可もなく不可もなく、ではなく「ちょうどいい」。それが一番難しい。",
-      "今年のテーマはマイペース。周りと比べないのが開運のコツ。"
+    { name:"半吉", w:14, base:3, msgs:[
+      "半分休んで、半分生き延びる年。それでちょうどいいバランス。",
+      "頑張れる日と、布団から出られない日が半々。どっちの日も責めなくてOK。",
+      "運は半分充電中。残りの半分は、周りの人に甘えて補充しよう。"
     ]},
-    { name:"末吉", w:15, base:2.5, msgs:[
-      "後半からじわじわ良くなるタイプ。前半は充電期間だと思って。",
-      "今は種まきの時期。芽が出るのはもう少し先、焦らないで。",
-      "ゆっくりでも確実に上向き。布団の中で作戦を練ろう。"
+    { name:"末吉", w:11, base:2.5, msgs:[
+      "今は充電期間。布団の中で来年の作戦を練ろう。後半からじわじわ良くなるタイプ。",
+      "芽が出るのはもう少し先。焦らなくて大丈夫、待合室でゆっくり待とう。",
+      "ゆっくりでも確実に上向き。眠れない夜は、温かいものを飲んで一息ついて。"
     ]},
-    { name:"凶", w:8, base:2, msgs:[
-      "凶だけど大丈夫。これは「今日は無理するな」のサイン。休むのが正解。",
-      "ちょっと運がお休み中。代わりに周りの人に甘えていい年。",
-      "凶は伸びしろの別名。ここから上がるしかない、とも言う。"
+    { name:"凶", w:6, base:2, msgs:[
+      "運がお休み中。今日は無理するなのサイン。休むのが正解、寝落ちも正解。",
+      "凶でも大丈夫。しんどさを隠さなくていい場所で、ゆっくり回復しよう。",
+      "ここから上がるしかない、とも言う。今日は布団に甘えて、生存確認だけできれば満点。"
     ]}
   ];
   var TITLES = {
-    N:["夜更かし見習い","布団の住人","ぽわぽわ患者","年越しの目撃者","初夢コレクター",
-       "こたつ外交官","深夜ラジオの友","おみくじ引いた人","星空受付係","まったり代表"],
-    R:["108回目の鐘の守り人","初日の出の案内人","年越しマスター","布団大名",
-       "ぽわぽわ騎士団長","深夜の保健室の主"],
-    SR:["ぽわぽわ大天使","年神さまのお気に入り","伝説の年越し人","星屑の診療所長"]
+    N:["夜間受付の常連","待合室の住人","深夜3時の目撃者","眠れない夜の同盟員","生存確認済み",
+       "ぽわぽわ通院中","布団の住人","夜更かし見習い","スタンプだけの参加者","既読の向こう側の人"],
+    R:["深夜待合室の守り人","108回目の生存確認","夜間診療所の主","布団大名",
+       "夜明け前の案内人","深夜の保健室の主"],
+    SR:["生き延びた者たちの星","夜明け前の大天使","伝説の夜間受付","ぽわぽわ大天使"]
   };
-  var CATS = ["睡眠運","推し運","交流運","ぽわぽわ運"];
-  var DEPT_BY_CAT = { "睡眠運":"眠気科", "推し運":"推し活科", "交流運":"ぽわぽわ科", "ぽわぽわ運":"まったり科" };
+  var CATS = ["ねむねむ運","推し運","ここにいる運","ぽわぽわ運"];
+  var DEPT_BY_CAT = { "ねむねむ運":"夜更かし科", "推し運":"推し活科", "ここにいる運":"生存確認科", "ぽわぽわ運":"まったり科" };
   var RX = {
-    "睡眠運":["寝る前にスマホを少し置いて、温かい飲み物をどうぞ。","布団に入る時間を昨日より15分だけ早くしてみて。","お昼寝は20分まで。夜の眠気を守ろう。"],
-    "推し運":["推しの供給を浴びて心を補給するのが一番の薬。","好きな曲を1曲、目を閉じて聴く時間を処方します。","推しへの愛を言葉にすると運気も上がるらしい。"],
-    "交流運":["誰かに「あけおめ」を送るのが今年最初のお薬。","無理に話さなくてOK。スタンプ1個でも立派な交流。","聞き役に回ると良いことがあるかも。"],
+    "ねむねむ運":["今夜の処方：布団で横になること。眠れなくても、横になってれば合格。","寝る前にスマホを少し置いて、温かい飲み物をどうぞ。","お昼寝は短めに。でも寝ちゃったら、それはそれで体が正しい。"],
+    "推し運":["推しの供給を浴びて心を補給するのが一番の薬。","好きな曲を1曲、目を閉じて聴く時間を処方します。","推しへの愛を言葉にすると、運気も上がるらしい。"],
+    "ここにいる運":["しんどい日はスタンプ1個で生存確認。それ以上は頑張らなくてOK。","誰かに「あけおめ」を送るのが、今年最初のお薬。","無理に話さなくて大丈夫。ここにいるだけで、ちゃんと参加してる。"],
     "ぽわぽわ運":["深呼吸を3回。肩の力を抜くのが処方箋です。","温かいものを食べて、体からぽわぽわにしよう。","今日は「まあいっか」を口癖にしてみて。"]
   };
-  var LUCKY_ITEMS = ["温かいココア","お気に入りの毛布","絆創膏","星型のもの","みかん","推しのグッズ",
-    "ふわふわの靴下","ホットミルク","小さなぬいぐるみ","イヤホン","カイロ","甘いもの","お守り","メモ帳"];
+  var LUCKY_ITEMS = ["温かいココア","お気に入りの毛布","絆創膏","生存確認スタンプ","みかん","推しのグッズ",
+    "ふわふわの靴下","ホットミルク","小さなぬいぐるみ","イヤホン","カイロ","甘いもの","深夜のプレイリスト","メモ帳"];
   var LUCKY_COLORS = [
     ["さくらピンク","#ffb7d5"],["みずいろ","#8fd8ff"],["ミント","#8ff0cd"],["ラベンダー","#c9a7ff"],
     ["レモンイエロー","#ffe97a"],["そらいろ","#6db9ff"],["ももいろ","#ffc4a3"],["しろ","#ffffff"],
     ["よるいろ","#3b2f6e"],["あか","#ff6b6b"]
   ];
-  var LUCKY_ACTIONS = ["初日の出を拝む（写真でもOK）","今年の目標を1個だけ書く","誰かにありがとうと言う",
-    "お気に入りの曲で年を越す","温かいものを食べる","空を見上げる","推しに感謝を伝える",
-    "布団を干す","新しいスタンプを使う","深呼吸してから寝る"];
-
+  var LUCKY_ACTIONS = ["スタンプ1個で生存確認する","温かいものを飲む","布団に入る（眠れなくてもOK）",
+    "推しの曲を聴く","空を見上げる","誰かに「あけおめ」を送る","深呼吸してから寝る",
+    "今年の目標を1個だけ書く（書けなくてもOK）","お気に入りの曲で年を越す","スマホを置いて目を休める"];
   var THEMES = [
     { name:"さくらピンク", accent:"#ff4f9a" },
     { name:"みずいろ", accent:"#2b9fff" },
@@ -582,6 +636,9 @@
     $("toMakerBtn").addEventListener("click", function(){ showMaker(true); });
     $("redrawBtn").addEventListener("click", startDraw);
     $("tabMaker").disabled = false;
+    document.querySelectorAll(".rank-row").forEach(function(row){
+      row.classList.toggle("hit", row.getAttribute("data-fortune") === c.fortune);
+    });
     if(c.special || c.fortune==="大吉" || c.title.rarity==="SR") sparkle();
   }
 
@@ -686,7 +743,7 @@
     var c = current;
     $("clinicCard").style.setProperty("--accent", theme.accent);
     $("themeName").textContent = theme.name;
-    $("ccClinic").textContent = $("inClinic").value.trim() || "ぽわぽわ年越し診療所";
+    $("ccClinic").textContent = $("inClinic").value.trim() || "深夜の待合室診療所";
     $("ccName").textContent = $("inName").value.trim() || "なまえ";
     $("ccDept").textContent = $("inDept").value;
     var memo = $("inMemo").value.trim();
@@ -772,7 +829,7 @@
     cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d");
     var accent = theme.accent;
-    var clinic = $("inClinic").value.trim() || "ぽわぽわ年越し診療所";
+    var clinic = $("inClinic").value.trim() || "深夜の待合室診療所";
     var name = $("inName").value.trim() || "なまえ";
     var dept = $("inDept").value;
     var memo = $("inMemo").value.trim();
